@@ -1,0 +1,43 @@
+name: Update class availability
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # every 6 hours (UTC)
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-availability
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scrape availability
+        run: python scrape_availability.py
+
+      - name: Commit docs/availability.json if availability changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/availability.json
+          if git diff --cached --quiet; then
+            echo "No availability changes; nothing to commit."
+          else
+            git commit -m "Update class availability ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

@@ -1,0 +1,1182 @@
+{
+  "updatedAt": "2026-12-24T07:21:37Z",
+  "sources": {
+    "cary": {
+      "ok": true,
+      "checked": 13,
+      "failed": 0
+    },
+    "fuquayVarina": {
+      "ok": true,
+      "checked": 19,
+      "failed": 0
+    },
+    "hollySprings": {
+      "ok": true,
+      "checked": 3,
+      "failed": 0
+    },
+    "netsports": {
+      "ok": true,
+      "checked": 23,
+      "withCounts": 0,
+      "mode": "unknown"
+    }
+  },
+  "byUrl": {
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-068&display=listing": {
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 6,
+      "enrolled": 1,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-058&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 1,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-056&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 6,
+      "enrolled": 6,
+      "onWaitlist": 4,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-057&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 6,
+      "enrolled": 6,
+      "onWaitlist": 3,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-058&display=listing": {
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 6,
+      "enrolled": 3,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-059&display=listing": {
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 6,
+      "enrolled": 3,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-059&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 2,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0044-018&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 6,
+      "enrolled": 2,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-024&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 6,
+      "enrolled": 2,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-060&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 3,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-025&display=listing": {
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 6,
+      "enrolled": 4,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0041-014&display=listing": {
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 8,
+      "enrolled": 6,
+      "onWaitlist": 0,
+      "portalAvailability": "Almost Full"
+    },
+    "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0064-014&display=listing": {
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 8,
+      "enrolled": 5,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC002-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC001-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 5,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 1,
+      "label": "1 spot left",
+      "capacity": 5,
+      "enrolled": 4,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC002-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC001-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 5,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 3,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 4,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 4,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 4,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-007&display=listing": {
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 4,
+      "enrolled": 2,
+      "portalAvailability": "Available"
+    },
+    "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323611-01&display=listing": {
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 4,
+      "enrolled": 2,
+      "portalAvailability": "Available"
+    },
+    "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323611-02&display=listing": {
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 4,
+      "enrolled": 4,
+      "portalAvailability": "Waitlist"
+    },
+    "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323610-01&display=listing": {
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 7,
+      "enrolled": 4,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-001&display=listing": {
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-006&display=listing": {
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-002&display=listing": {
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-005&display=listing": {
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-007&display=listing": {
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-003&display=listing": {
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-008&display=listing": {
+      "status": "open",
+      "spotsLeft": 9,
+      "label": "9 spots left",
+      "capacity": 12,
+      "enrolled": 3,
+      "portalAvailability": "Available"
+    },
+    "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-004&display=listing": {
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    "https://app.withnoto.com/forms/64669bdd-b382-411f-a1eb-0b4a9e20606a": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/60116ddd-e55f-45e6-bec3-ad9261fb2658": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/b55208e0-4376-4fa6-964c-94f4f520c255": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/1d2f2093-e472-4177-8dc2-8b2d9beb65a0": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/859d43b6-3a49-4d68-bc5a-60aac5bb9647": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/06e1423c-b38b-484d-971d-69e6367bf5ee": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/1ed929f5-23f9-4542-8770-1be2c89e6e11": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/a1da3414-155e-4863-a763-8834d3d9b2c2": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/355b68cf-1270-4c2f-b511-cee37a750171": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/6def53fe-e111-4477-a1f0-03f870c129b9": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/dbe246ab-17a6-48be-8a51-22b15621a8b8": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/d932eaee-07c7-4bac-9ead-b01bd06268c8": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/9e915b26-ba9b-4665-bdb0-0c8f174c96aa": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/7d969ff5-25be-4d35-9a69-5870a09fee2b": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/c5917f21-94f6-4d62-a6f0-33b88b211816": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/ac63efc4-380a-4a62-b134-3073fd347201": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/42006aa8-c36e-4843-971f-7d0e57c9ea71": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/a7d14338-819e-4fbc-99d8-975d4f34a7b2": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/cf5e3615-491e-49ec-9a2a-c144acd9d988": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/0db4da47-8552-4b00-8b94-82f4092ffd3e": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/51a824ca-042c-410a-bc45-33f306a44865": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/8ef8e399-de68-4d1b-8157-27dee9a4f11e": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    "https://app.withnoto.com/forms/cf53fdfb-f7e9-4b13-a8f3-78d4ce51a546": {
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    }
+  },
+  "classes": [
+    {
+      "source": "cary",
+      "code": "PERF0020-068",
+      "name": "Youth Piano",
+      "venue": "The Hive",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-068&display=listing",
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 6,
+      "enrolled": 1,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0019-058",
+      "name": "Learn and Love Piano",
+      "venue": "The Hive",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-058&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 1,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0020-056",
+      "name": "Youth Piano",
+      "venue": "The Hive",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-056&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 6,
+      "enrolled": 6,
+      "onWaitlist": 4,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0020-057",
+      "name": "Youth Piano",
+      "venue": "The Hive",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-057&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 6,
+      "enrolled": 6,
+      "onWaitlist": 3,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0020-058",
+      "name": "Youth Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-058&display=listing",
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 6,
+      "enrolled": 3,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0020-059",
+      "name": "Youth Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-059&display=listing",
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 6,
+      "enrolled": 3,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0019-059",
+      "name": "Learn and Love Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-059&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 2,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0044-018",
+      "name": "Teen Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0044-018&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 6,
+      "enrolled": 2,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0057-024",
+      "name": "Adult Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-024&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 6,
+      "enrolled": 2,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0019-060",
+      "name": "Learn and Love Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-060&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 5,
+      "enrolled": 5,
+      "onWaitlist": 3,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0057-025",
+      "name": "Adult Piano",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-025&display=listing",
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 6,
+      "enrolled": 4,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0041-014",
+      "name": "Youth Guitar",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0041-014&display=listing",
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 8,
+      "enrolled": 6,
+      "onWaitlist": 0,
+      "portalAvailability": "Almost Full"
+    },
+    {
+      "source": "cary",
+      "code": "PERF0064-014",
+      "name": "Adult Guitar",
+      "venue": "Page-Walker Arts & History Center",
+      "url": "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0064-014&display=listing",
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 8,
+      "enrolled": 5,
+      "onWaitlist": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC002-001",
+      "name": "Teen Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC002-001&display=listing",
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC001-001",
+      "name": "Youth Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC001-001&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 5,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC003-001",
+      "name": "Adult Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-001&display=listing",
+      "status": "open",
+      "spotsLeft": 1,
+      "label": "1 spot left",
+      "capacity": 5,
+      "enrolled": 4,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC002-004",
+      "name": "Teen Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC002-004&display=listing",
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC001-004",
+      "name": "Youth Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC001-004&display=listing",
+      "status": "open",
+      "spotsLeft": 5,
+      "label": "5 spots left",
+      "capacity": 5,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC003-004",
+      "name": "Adult Guitar",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-004&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 5,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC004-001",
+      "name": "Youth Piano",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-001&display=listing",
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 3,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC004-004",
+      "name": "Youth Piano",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-004&display=listing",
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 4,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC005-001",
+      "name": "Teen & Adult Piano",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-001&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 4,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC005-004",
+      "name": "Teen & Adult Piano",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-004&display=listing",
+      "status": "open",
+      "spotsLeft": 4,
+      "label": "4 spots left",
+      "capacity": 4,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC004-007",
+      "name": "Youth Piano",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-007&display=listing",
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 4,
+      "enrolled": 2,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "hollySprings",
+      "code": "1323611-01",
+      "name": "Piano Lab",
+      "venue": "Holly Springs Cultural Center",
+      "url": "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323611-01&display=listing",
+      "status": "open",
+      "spotsLeft": 2,
+      "label": "2 spots left",
+      "capacity": 4,
+      "enrolled": 2,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "hollySprings",
+      "code": "1323611-02",
+      "name": "Piano Lab",
+      "venue": "Holly Springs Cultural Center",
+      "url": "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323611-02&display=listing",
+      "status": "waitlist",
+      "spotsLeft": 0,
+      "label": "Waitlist",
+      "capacity": 4,
+      "enrolled": 4,
+      "portalAvailability": "Waitlist"
+    },
+    {
+      "source": "hollySprings",
+      "code": "1323610-01",
+      "name": "Guitar Class",
+      "venue": "Holly Springs Cultural Center",
+      "url": "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=1323610-01&display=listing",
+      "status": "open",
+      "spotsLeft": 3,
+      "label": "3 spots left",
+      "capacity": 7,
+      "enrolled": 4,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-001",
+      "name": "Toddler & Me Music (Wed/Fri) - Jan.",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-001&display=listing",
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-006",
+      "name": "Toddler and Me Music (Sat.) - Jan.",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-006&display=listing",
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-002",
+      "name": "Toddler & Me Music (Wed/Fri) - Feb.",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-002&display=listing",
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-005",
+      "name": "Toddler and Me Music (Fri.) - Feb.",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-005&display=listing",
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-007",
+      "name": "Toddler and Me Music (Sat.) - Feb.",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-007&display=listing",
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-003",
+      "name": "Toddler & Me Music (Wed/Fri) - March",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-003&display=listing",
+      "status": "open",
+      "spotsLeft": 11,
+      "label": "11 spots left",
+      "capacity": 12,
+      "enrolled": 1,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-008",
+      "name": "Toddler and Me Music (Sat.) - March",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-008&display=listing",
+      "status": "open",
+      "spotsLeft": 9,
+      "label": "9 spots left",
+      "capacity": 12,
+      "enrolled": 3,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "fuquayVarina",
+      "code": "MUSIC007-004",
+      "name": "Toddler & Me Music (Wed/Fri) - April",
+      "venue": "Fuquay-Varina Arts Center",
+      "url": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-004&display=listing",
+      "status": "open",
+      "spotsLeft": 12,
+      "label": "12 spots left",
+      "capacity": 12,
+      "enrolled": 0,
+      "portalAvailability": "Available"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 4:15 PM Teen Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/64669bdd-b382-411f-a1eb-0b4a9e20606a",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 5:00 PM Youth Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/60116ddd-e55f-45e6-bec3-ad9261fb2658",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 5:45 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/b55208e0-4376-4fa6-964c-94f4f520c255",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 6:30 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/1d2f2093-e472-4177-8dc2-8b2d9beb65a0",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 7:15 PM Adult Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/859d43b6-3a49-4d68-bc5a-60aac5bb9647",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Mon 8:00 PM Adult Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/06e1423c-b38b-484d-971d-69e6367bf5ee",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Tue 4:15 PM Teen Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/1ed929f5-23f9-4542-8770-1be2c89e6e11",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Tue 5:00 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/a1da3414-155e-4863-a763-8834d3d9b2c2",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Tue 5:45 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/355b68cf-1270-4c2f-b511-cee37a750171",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Tue 6:30 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/6def53fe-e111-4477-a1f0-03f870c129b9",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Tue 7:15 PM Teen Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/dbe246ab-17a6-48be-8a51-22b15621a8b8",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 3:30 PM Adult Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/d932eaee-07c7-4bac-9ead-b01bd06268c8",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 4:15 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/9e915b26-ba9b-4665-bdb0-0c8f174c96aa",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 5:00 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/7d969ff5-25be-4d35-9a69-5870a09fee2b",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 5:45 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/c5917f21-94f6-4d62-a6f0-33b88b211816",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 6:30 PM Teen Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/ac63efc4-380a-4a62-b134-3073fd347201",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Wed 7:15 PM Adult Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/42006aa8-c36e-4843-971f-7d0e57c9ea71",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 4:15 PM Youth Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/a7d14338-819e-4fbc-99d8-975d4f34a7b2",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 5:00 PM Youth Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/cf5e3615-491e-49ec-9a2a-c144acd9d988",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 5:45 PM Youth Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/0db4da47-8552-4b00-8b94-82f4092ffd3e",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 6:30 PM Teen Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/51a824ca-042c-410a-bc45-33f306a44865",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 7:15 PM Adult Guitar",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/8ef8e399-de68-4d1b-8157-27dee9a4f11e",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    },
+    {
+      "source": "netsports",
+      "code": null,
+      "name": "Thu 8:00 PM Adult Piano",
+      "venue": "NetSports · Morrisville",
+      "url": "https://app.withnoto.com/forms/cf53fdfb-f7e9-4b13-a8f3-78d4ce51a546",
+      "status": "unknown",
+      "spotsLeft": null,
+      "label": null,
+      "note": "NetSports availability not scraped (no main Noto group form configured)"
+    }
+  ]
+}
