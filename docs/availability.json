@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24T12:53:15Z",
+  "updatedAt": "2026-12-24T18:42:36Z",
   "sources": {
     "cary": {
-      "ok": false,
-      "checked": 3,
-      "failed": 10
+      "ok": true,
+      "checked": 13,
+      "failed": 0
     },
     "fuquayVarina": {
       "ok": true,
@@ -31,8 +31,7 @@
       "capacity": 6,
       "enrolled": 1,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-058&display=listing": {
       "status": "waitlist",
@@ -41,8 +40,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 1,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-056&display=listing": {
       "status": "waitlist",
@@ -51,8 +49,7 @@
       "capacity": 6,
       "enrolled": 6,
       "onWaitlist": 4,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-057&display=listing": {
       "status": "waitlist",
@@ -61,8 +58,7 @@
       "capacity": 6,
       "enrolled": 6,
       "onWaitlist": 3,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-058&display=listing": {
       "status": "open",
@@ -71,8 +67,7 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-059&display=listing": {
       "status": "open",
@@ -81,8 +76,7 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-059&display=listing": {
       "status": "waitlist",
@@ -91,8 +85,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 2,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0044-018&display=listing": {
       "status": "open",
@@ -110,8 +103,7 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-060&display=listing": {
       "status": "waitlist",
@@ -120,8 +112,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 3,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-025&display=listing": {
       "status": "open",
@@ -130,8 +121,7 @@
       "capacity": 6,
       "enrolled": 4,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0041-014&display=listing": {
       "status": "open",
@@ -479,8 +469,7 @@
       "capacity": 6,
       "enrolled": 1,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     {
       "source": "cary",
@@ -494,8 +483,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 1,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     {
       "source": "cary",
@@ -509,8 +497,7 @@
       "capacity": 6,
       "enrolled": 6,
       "onWaitlist": 4,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     {
       "source": "cary",
@@ -524,8 +511,7 @@
       "capacity": 6,
       "enrolled": 6,
       "onWaitlist": 3,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     {
       "source": "cary",
@@ -539,8 +525,7 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     {
       "source": "cary",
@@ -554,8 +539,7 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     {
       "source": "cary",
@@ -569,8 +553,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 2,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     {
       "source": "cary",
@@ -598,8 +581,7 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     {
       "source": "cary",
@@ -613,8 +595,7 @@
       "capacity": 5,
       "enrolled": 5,
       "onWaitlist": 3,
-      "portalAvailability": "Waitlist",
-      "stale": true
+      "portalAvailability": "Waitlist"
     },
     {
       "source": "cary",
@@ -628,8 +609,7 @@
       "capacity": 6,
       "enrolled": 4,
       "onWaitlist": 0,
-      "portalAvailability": "Available",
-      "stale": true
+      "portalAvailability": "Available"
     },
     {
       "source": "cary",
