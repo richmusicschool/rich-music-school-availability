@@ -1,0 +1,979 @@
+{
+  "cary::hemlock bluffs nature preserve": {
+    "venueName": "Hemlock Bluffs Nature Preserve",
+    "town": "cary",
+    "address": "Hemlock Bluffs Nature Preserve, 2616, Cary, Wake County, North Carolina, 27518, United States",
+    "lat": 35.725319,
+    "lng": -78.7846
+  },
+  "cary::national training complex": {
+    "venueName": "National Training Complex",
+    "town": "cary",
+    "address": "USA Baseball National Training Complex, 200, Brooks Park Lane, Cary, Wake County, North Carolina, 27519, United States",
+    "lat": 35.796727,
+    "lng": -78.892516
+  },
+  "cary::herbert c. young community center": {
+    "venueName": "Herbert C. Young Community Center",
+    "town": "cary",
+    "address": "101 Wilkinson Ave, Cary, NC 27513",
+    "lat": 35.790708,
+    "lng": -78.780448
+  },
+  "cary::bond park community center": {
+    "venueName": "Bond Park Community Center",
+    "town": "cary",
+    "address": "150 Metro Park Dr, Cary, NC 27513",
+    "lat": 35.784892,
+    "lng": -78.823899
+  },
+  "cary::bond park challenge course": {
+    "venueName": "Bond Park Challenge Course",
+    "town": "cary",
+    "address": "Bond Park Challenge Course, Paw Paw Trail, Cary, Wake County, North Carolina, 27513, United States",
+    "lat": 35.783321,
+    "lng": -78.828479
+  },
+  "cary::bond park boathouse": {
+    "venueName": "Bond Park Boathouse",
+    "town": "cary",
+    "address": "801 High House Rd, Cary, NC 27513",
+    "lat": 35.785348,
+    "lng": -78.820722
+  },
+  "cary::fred g bond metro park": {
+    "venueName": "Fred G Bond Metro Park",
+    "town": "cary",
+    "address": "Bond Park, 801, Cary, Wake County, North Carolina, 27513, United States",
+    "lat": 35.779381,
+    "lng": -78.824663
+  },
+  "cary::cary arts center": {
+    "venueName": "Cary Arts Center",
+    "town": "cary",
+    "address": "101 Dry Ave, Cary, NC 27511",
+    "lat": 35.782596,
+    "lng": -78.781357
+  },
+  "cary::the hive": {
+    "venueName": "The Hive",
+    "town": "cary",
+    "address": "712 Slash Pine Dr, Cary, NC 27519",
+    "lat": 35.830624,
+    "lng": -78.908249,
+    "knownAddress": "712 Slash Pine Dr, Cary, NC 27519"
+  },
+  "cary::page-walker arts & history center": {
+    "venueName": "Page-Walker Arts & History Center",
+    "town": "cary",
+    "address": "119 Ambassador Loop, Cary, NC 27513",
+    "lat": 35.790093,
+    "lng": -78.780636
+  },
+  "cary::cary tennis park": {
+    "venueName": "Cary Tennis Park",
+    "town": "cary",
+    "address": "2727 Louis Stephens Dr, Cary, NC 27519",
+    "lat": 35.803589,
+    "lng": -78.862383
+  },
+  "cary::the cary theater": {
+    "venueName": "The Cary Theater",
+    "town": "cary",
+    "address": "The Cary Theater, 122, East Chatham Street, Cary, Wake County, North Carolina, 27511, United States",
+    "lat": 35.787194,
+    "lng": -78.780358
+  },
+  "cary::annie jones park tennis courts": {
+    "venueName": "Annie Jones Park Tennis Courts",
+    "town": "cary",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "holly-springs::womble park": {
+    "venueName": "Womble Park",
+    "town": "holly-springs",
+    "address": "1201 Grigsby Ave, Holly Springs, NC 27540",
+    "lat": 35.64192,
+    "lng": -78.830621
+  },
+  "holly-springs::hunt recreation center": {
+    "venueName": "Hunt Recreation Center",
+    "town": "holly-springs",
+    "address": "301 Stinson Ave, Holly Springs, NC 27540",
+    "lat": 35.646393,
+    "lng": -78.829151
+  },
+  "holly-springs::holly ridge elementary school": {
+    "venueName": "Holly Ridge Elementary School",
+    "town": "holly-springs",
+    "address": "Holly Ridge Elementary School, Holly Springs Road, Holly Springs, Wake County, North Carolina, 27540, United States",
+    "lat": 35.654277,
+    "lng": -78.816708
+  },
+  "holly-springs::holly grove middle school": {
+    "venueName": "Holly Grove Middle School",
+    "town": "holly-springs",
+    "address": "Holly Grove Middle School, 1401, Avent Ferry Road, Holly Springs, Wake County, North Carolina, 27540, United States",
+    "lat": 35.631226,
+    "lng": -78.848439
+  },
+  "holly-springs::nmac park": {
+    "venueName": "NMAC Park",
+    "town": "holly-springs",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "holly-springs::holly springs high school": {
+    "venueName": "Holly Springs High School",
+    "town": "holly-springs",
+    "address": "Holly Springs High School, 5329, Cass Holt Road, Holly Springs, Wake County, North Carolina, 27540, United States",
+    "lat": 35.627787,
+    "lng": -78.849201
+  },
+  "holly-springs::holly springs cultural center": {
+    "venueName": "Holly Springs Cultural Center",
+    "town": "holly-springs",
+    "address": "300 W Ballentine St, Holly Springs, NC 27540",
+    "lat": 35.649996,
+    "lng": -78.836397
+  },
+  "holly-springs::bass lake park": {
+    "venueName": "Bass Lake Park",
+    "town": "holly-springs",
+    "address": "900 Bass Lake Rd, Holly Springs, NC 27540",
+    "lat": 35.653823,
+    "lng": -78.823669
+  },
+  "holly-springs::sugg farm": {
+    "venueName": "Sugg Farm",
+    "town": "holly-springs",
+    "address": "2401 Grigsby Ave, Holly Springs, NC 27540",
+    "lat": 35.639305,
+    "lng": -78.814941
+  },
+  "fuquay-varina::hilltop needmore town park community center": {
+    "venueName": "Hilltop Needmore Town Park Community Center",
+    "town": "fuquay-varina",
+    "address": "4525 Hilltop Needmore Rd, Fuquay-Varina, NC 27526",
+    "lat": 35.630995,
+    "lng": -78.736598
+  },
+  "fuquay-varina::hilltop needmore town park": {
+    "venueName": "Hilltop Needmore Town Park",
+    "town": "fuquay-varina",
+    "address": "Hilltop Needmore Town Park & Preserve, 4621, Fuquay-Varina, Wake County, North Carolina, 27526, United States",
+    "lat": 35.633769,
+    "lng": -78.734825
+  },
+  "fuquay-varina::south park community center": {
+    "venueName": "South Park Community Center",
+    "town": "fuquay-varina",
+    "address": "820 S Main St, Fuquay-Varina, NC 27526",
+    "lat": 35.573181,
+    "lng": -78.801428
+  },
+  "fuquay-varina::council gymnasium": {
+    "venueName": "Council Gymnasium",
+    "town": "fuquay-varina",
+    "address": "W. O. Council Gymnasium, 106, North Ennis Street, Fuquay-Varina, Wake County, North Carolina, 27526, United States",
+    "lat": 35.584838,
+    "lng": -78.792714
+  },
+  "fuquay-varina::fuquay-varina arts center": {
+    "venueName": "Fuquay-Varina Arts Center",
+    "town": "fuquay-varina",
+    "address": "123 E Vance St, Fuquay-Varina, NC 27526",
+    "lat": 35.582055,
+    "lng": -78.799269
+  },
+  "fuquay-varina::action park": {
+    "venueName": "Action Park",
+    "town": "fuquay-varina",
+    "address": "609 Wake Chapel Rd, Fuquay-Varina, NC 27526",
+    "lat": 35.592718,
+    "lng": -78.798887
+  },
+  "morrisville::cedar fork cmty ctr": {
+    "venueName": "Cedar Fork Cmty Ctr",
+    "town": "morrisville",
+    "address": "1050 B Town Hall Dr, Morrisville, NC 27560",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "morrisville::1050 b town hall, morrisville, nc 27560": {
+    "venueName": "1050 B Town Hall, Morrisville, NC 27560",
+    "town": "morrisville",
+    "address": "Town Hall Drive, Morrisville, Wake County, North Carolina, 27560, United States",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "morrisville::morrisville aquatics & fitness center": {
+    "venueName": "Morrisville Aquatics & Fitness Center",
+    "town": "morrisville",
+    "address": "1301 Morrisville Parkway, Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.810673,
+    "lng": -78.839282,
+    "knownAddress": "1301 Morrisville Pkwy, Morrisville, NC 27560"
+  },
+  "morrisville::cedar fork community center": {
+    "venueName": "Cedar Fork Community Center",
+    "town": "morrisville",
+    "address": "1050 B, 1050 Town Hall Dr, Morrisville, NC 27560, Morrisville, NC",
+    "lat": null,
+    "lng": null
+  },
+  "morrisville::cedar fork community center; 1050 town hall dr, morrisville, nc 27560": {
+    "venueName": "Cedar Fork Community Center; 1050 Town Hall Dr, Morrisville, NC 27560",
+    "town": "morrisville",
+    "address": "Cedar Fork Elementary School, 1050, Town Hall Drive, Morrisville, Wake County, North Carolina, 27560, United States",
+    "lat": 35.837049,
+    "lng": -78.839549
+  },
+  "morrisville::1050 town hall drive b, morrisville, nc 27560": {
+    "venueName": "1050 Town Hall Drive B, Morrisville, NC 27560",
+    "town": "morrisville",
+    "address": "1050 B Town Hall Dr, Morrisville, NC 27560",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "morrisville::morrisville community park": {
+    "venueName": "Morrisville Community Park",
+    "town": "morrisville",
+    "address": "1520 Morrisville Parkway, Morrisville, NC",
+    "lat": 35.812074,
+    "lng": -78.844859,
+    "knownAddress": "1520 Morrisville Pkwy, Morrisville, NC 27560"
+  },
+  "morrisville::morrisville prcr administration office": {
+    "venueName": "Morrisville PRCR Administration Office",
+    "town": "morrisville",
+    "address": "260A Town Hall Drive, Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "morrisville::cedar fork community center (1050 town hall dr, morrisville, nc 27560) & alston ridge middle school (7833 fussell avenue, cary, nc 27519)": {
+    "venueName": "Cedar Fork Community Center (1050 Town Hall Dr, Morrisville, NC 27560) & Alston Ridge Middle School (7833 Fussell Avenue, Cary, NC 27519)",
+    "town": "morrisville",
+    "address": "1050 B Town Hall Dr, Morrisville, NC 27560",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "morrisville::cedar fork district park": {
+    "venueName": "Cedar Fork District Park",
+    "town": "morrisville",
+    "address": "228 Aviation Pkwy, Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.839965,
+    "lng": -78.809343
+  },
+  "morrisville::pugh house (103 south page street, morrisville, nc 27560)": {
+    "venueName": "Pugh House (103 South Page Street, Morrisville, NC 27560)",
+    "town": "morrisville",
+    "address": "Pugh House, 103, South Page Street, Morrisville, Wake County, North Carolina, 27560, United States",
+    "lat": 35.822485,
+    "lng": -78.826082
+  },
+  "morrisville::pugh house": {
+    "venueName": "Pugh House",
+    "town": "morrisville",
+    "address": "103 South Page Street, Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.822485,
+    "lng": -78.826082
+  },
+  "morrisville::historic christian church": {
+    "venueName": "Historic Christian Church",
+    "town": "morrisville",
+    "address": "226 Church St, Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.824185,
+    "lng": -78.827846
+  },
+  "morrisville::1050 b town hall dr, morrisville, nc 27560": {
+    "venueName": "1050 B Town Hall Dr, Morrisville, NC 27560",
+    "town": "morrisville",
+    "address": "Town Hall Drive, Morrisville, Wake County, North Carolina, 27560, United States",
+    "lat": 35.835728,
+    "lng": -78.840343
+  },
+  "apex::apex senior center- hughes and hunter": {
+    "venueName": "Apex Senior Center- Hughes and Hunter",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::jaycee cricket pitch": {
+    "venueName": "Jaycee Cricket Pitch",
+    "town": "apex",
+    "address": "451 E Williams St, Apex, NC 27502",
+    "lat": 35.726485,
+    "lng": -78.852151
+  },
+  "apex::apex community park": {
+    "venueName": "Apex Community Park",
+    "town": "apex",
+    "address": "2200 Laura Duncan Rd, Apex, NC 27502",
+    "lat": 35.737028,
+    "lng": -78.842534
+  },
+  "apex::halle cultural arts center": {
+    "venueName": "Halle Cultural Arts Center",
+    "town": "apex",
+    "address": "Halle Cultural Arts Center, 236, North Salem Street, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.732728,
+    "lng": -78.850541
+  },
+  "apex::acp street hockey rink": {
+    "venueName": "ACP Street Hockey Rink",
+    "town": "apex",
+    "address": "2200 Laura Duncan Rd, Apex, NC 27502",
+    "lat": 35.737028,
+    "lng": -78.842534
+  },
+  "apex::apex senior center hunter & hughes room": {
+    "venueName": "Apex Senior Center Hunter & Hughes Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::the halle cultural arts center": {
+    "venueName": "The Halle Cultural Arts Center",
+    "town": "apex",
+    "address": "237 N Salem St, Apex, NC 27502",
+    "lat": 35.732624,
+    "lng": -78.850366
+  },
+  "apex::apex community center": {
+    "venueName": "Apex Community Center",
+    "town": "apex",
+    "address": "Apex Community Center, 53, Hunter Street, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::john m. brown community center": {
+    "venueName": "John M. Brown Community Center",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::seagroves farm park (201 parkfield dr)": {
+    "venueName": "Seagroves Farm Park (201 Parkfield Dr)",
+    "town": "apex",
+    "address": "201 Parkfield Dr, Apex, NC 27502",
+    "lat": 35.728012,
+    "lng": -78.828397
+  },
+  "apex::apex senior center- arts and crafts room": {
+    "venueName": "Apex Senior Center- Arts and Crafts room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- friendship": {
+    "venueName": "Apex Senior Center- Friendship",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::outing": {
+    "venueName": "Outing",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center": {
+    "venueName": "Apex Senior Center",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::arts & crafts room": {
+    "venueName": "Arts & Crafts Room",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::john m. brown community center: arts and crafts room": {
+    "venueName": "John M. Brown Community Center: Arts and Crafts Room",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::apex nature park": {
+    "venueName": "Apex Nature Park",
+    "town": "apex",
+    "address": "2600 Evans Rd, Apex, NC 27502",
+    "lat": 35.713175,
+    "lng": -78.905777
+  },
+  "apex::apex nature park- large shelter": {
+    "venueName": "Apex Nature Park- Large Shelter",
+    "town": "apex",
+    "address": "2600 Evans Rd, Apex, NC 27502",
+    "lat": 35.713175,
+    "lng": -78.905777
+  },
+  "apex::apex senior center salem, saunders, seaboard": {
+    "venueName": "Apex Senior Center Salem, Saunders, Seaboard",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::fire station 3 (736 hunter st)": {
+    "venueName": "Fire Station 3 (736 Hunter St)",
+    "town": "apex",
+    "address": "Apex Fire Station 3, 736, Hunter Street, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.735793,
+    "lng": -78.860813
+  },
+  "apex::apex nature park large shelter": {
+    "venueName": "Apex Nature Park Large Shelter",
+    "town": "apex",
+    "address": "2600 Evans Rd, Apex, NC 27502",
+    "lat": 35.713175,
+    "lng": -78.905777
+  },
+  "apex::saunders/salem/kitchen": {
+    "venueName": "Saunders/Salem/Kitchen",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::chatham room": {
+    "venueName": "Chatham Room",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::jmbcc gym 2": {
+    "venueName": "JMBCC Gym 2",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::summit room": {
+    "venueName": "Summit Room",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::salem, seaboard & saunders rooms": {
+    "venueName": "Salem, Seaboard & Saunders Rooms",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior ctr": {
+    "venueName": "Apex Senior Ctr",
+    "town": "apex",
+    "address": "Apex Senior Center, 63, Hunter Street, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::hunter/hughes rooms": {
+    "venueName": "Hunter/Hughes Rooms",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::pleasant park tennis courts 1&2": {
+    "venueName": "Pleasant Park Tennis Courts 1&2",
+    "town": "apex",
+    "address": "3400 Pleasant Plains Rd, Apex, NC 27502",
+    "lat": 35.700237,
+    "lng": -78.885457
+  },
+  "apex::apex senior center- pottery studio": {
+    "venueName": "Apex Senior Center- Pottery Studio",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::jaycee park": {
+    "venueName": "Jaycee Park",
+    "town": "apex",
+    "address": "Apex Jaycee Park, Apex, Wake County, North Carolina, United States",
+    "lat": 35.729977,
+    "lng": -78.863547
+  },
+  "apex::john m. brown cmty ctr": {
+    "venueName": "John M. Brown Cmty Ctr",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::acp rinks": {
+    "venueName": "ACP Rinks",
+    "town": "apex",
+    "address": "2200 Laura Duncan Rd, Apex, NC 27502",
+    "lat": 35.737028,
+    "lng": -78.842534
+  },
+  "apex::john m brown community center zenith pinnacle rooms": {
+    "venueName": "John M Brown Community Center Zenith Pinnacle Rooms",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::hunter/hughes": {
+    "venueName": "Hunter/Hughes",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::salem": {
+    "venueName": "Salem",
+    "town": "apex",
+    "address": "Salem Elementary School, Old Jenks Road, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.755879,
+    "lng": -78.850451
+  },
+  "apex::apex senior center arts & crafts room": {
+    "venueName": "Apex Senior Center Arts & Crafts Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::john m. community center": {
+    "venueName": "John M. Community Center",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::seaboard room": {
+    "venueName": "Seaboard Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::zenith room": {
+    "venueName": "Zenith Room",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::apex senior center- friendship room": {
+    "venueName": "Apex Senior Center- Friendship Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex community park small shelter": {
+    "venueName": "Apex Community Park Small Shelter",
+    "town": "apex",
+    "address": "2200 Laura Duncan Rd, Apex, NC 27502",
+    "lat": 35.737028,
+    "lng": -78.842534
+  },
+  "apex::apex cmty park": {
+    "venueName": "Apex Cmty Park",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::pleasant park": {
+    "venueName": "Pleasant Park",
+    "town": "apex",
+    "address": "3400 Pleasant Plains Rd, Apex, NC 27502",
+    "lat": 35.700237,
+    "lng": -78.885457
+  },
+  "apex::acp": {
+    "venueName": "ACP",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::pp": {
+    "venueName": "PP",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::apex senior center seaboard room": {
+    "venueName": "Apex Senior Center Seaboard Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::kelly road park": {
+    "venueName": "Kelly Road Park",
+    "town": "apex",
+    "address": "1609 Kelly Rd, Apex, NC 27502",
+    "lat": 35.732545,
+    "lng": -78.894329
+  },
+  "apex::salem middle school": {
+    "venueName": "Salem Middle School",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::john brown community center": {
+    "venueName": "John Brown Community Center",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::john brown community center gym 2": {
+    "venueName": "John Brown Community Center Gym 2",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::john brown community center and salem middle school": {
+    "venueName": "John Brown Community Center and Salem Middle School",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "cary::cary senior center": {
+    "venueName": "Cary Senior Center",
+    "town": "cary",
+    "address": "Cary Senior Center, 120, Maury Odell Place, Cary, Wake County, North Carolina, 27513, United States",
+    "lat": 35.785489,
+    "lng": -78.826153
+  },
+  "cary::downtown cary park": {
+    "venueName": "Downtown Cary Park",
+    "town": "cary",
+    "address": "327 S Academy St, Cary, NC 27511",
+    "lat": 35.783651,
+    "lng": -78.781341,
+    "knownAddress": "327 S Academy St, Cary, NC 27511"
+  },
+  "cary::cary action sports": {
+    "venueName": "Cary Action Sports",
+    "town": "cary",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "cary::middle creek community center": {
+    "venueName": "Middle Creek Community Center",
+    "town": "cary",
+    "address": "123 Middle Creek Park Ave, Apex, NC 27539",
+    "lat": null,
+    "lng": null
+  },
+  "cary::annie jones park": {
+    "venueName": "Annie Jones Park",
+    "town": "cary",
+    "address": "Annie Jones Park, Cary, Wake County, North Carolina, United States",
+    "lat": 35.761692,
+    "lng": -78.816876
+  },
+  "cary::greenways": {
+    "venueName": "Greenways",
+    "town": "cary",
+    "address": "Imperial Center Greenways, Imperial Center, Nelson, Durham, Durham County, North Carolina, 27560, United States",
+    "lat": 35.873433,
+    "lng": -78.846821
+  },
+  "cary::good hope farm": {
+    "venueName": "Good Hope Farm",
+    "town": "cary",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "cary::mills park school park": {
+    "venueName": "Mills Park School Park",
+    "town": "cary",
+    "address": "Mills Park Middle, Mills Park Streetside Trail, Cary, Wake County, North Carolina, 27519, United States",
+    "lat": 35.81283,
+    "lng": -78.896148
+  },
+  "cary::off-site location": {
+    "venueName": "Off-Site Location",
+    "town": "cary",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "fuquay-varina::falcon park": {
+    "venueName": "Falcon Park",
+    "town": "fuquay-varina",
+    "address": "Falcon Park, Fuquay-Varina, Wake County, North Carolina, United States",
+    "lat": 35.585096,
+    "lng": -78.79185
+  },
+  "morrisville::morrisville senior center": {
+    "venueName": "Morrisville Senior Center",
+    "town": "morrisville",
+    "address": "4117 Davis Dr., Morrisville, NC",
+    "lat": 35.83738,
+    "lng": -78.856117
+  },
+  "morrisville::online via zoom": {
+    "venueName": "Online via Zoom",
+    "town": "morrisville",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "morrisville::mafc": {
+    "venueName": "MAFC",
+    "town": "morrisville",
+    "address": "1301 Morrisville Parkway, Morrisville, NC",
+    "lat": 35.810225,
+    "lng": -78.840649
+  },
+  "apex::apex senior center- art and crafts room": {
+    "venueName": "Apex Senior Center- Art and Crafts Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- salem/saunders": {
+    "venueName": "Apex Senior Center- Salem/Saunders",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- chatham": {
+    "venueName": "Apex senior Center- Chatham",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::kitchen": {
+    "venueName": "Kitchen",
+    "town": "apex",
+    "address": "Vegan Community Kitchen, 803, East Williams Street, Apex, Wake County, North Carolina, 27539, United States",
+    "lat": 35.722242,
+    "lng": -78.84409
+  },
+  "apex::apex senior center- salem & saunders": {
+    "venueName": "Apex Senior Center- Salem & Saunders",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- hunter and hughes": {
+    "venueName": "Apex Senior Center- Hunter and Hughes",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- hunter/hughes": {
+    "venueName": "Apex senior Center- Hunter/Hughes",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- conference room": {
+    "venueName": "Apex senior Center- Conference Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center-arts and crafts": {
+    "venueName": "Apex Senior Center-Arts and Crafts",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- art & craft room": {
+    "venueName": "Apex Senior Center- Art & Craft Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- art&craft room": {
+    "venueName": "Apex senior Center- Art&Craft Room",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::art & crafts room": {
+    "venueName": "Art & Crafts Room",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::chatham": {
+    "venueName": "chatham",
+    "town": "apex",
+    "address": "East Chatham Street, Clairmont, Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.727818,
+    "lng": -78.844262
+  },
+  "apex::apex senior center kitchen": {
+    "venueName": "Apex Senior Center Kitchen",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- kitchen": {
+    "venueName": "Apex Senior Center- Kitchen",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- seaboard": {
+    "venueName": "Apex senior Center- Seaboard",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- salem/saunders/ seaboard": {
+    "venueName": "Apex Senior Center- Salem/saunders/ Seaboard",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center-chatham": {
+    "venueName": "Apex Senior Center-chatham",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::meet at the depot": {
+    "venueName": "Meet at the Depot",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::apex senior center- salem/saunders/seaboard": {
+    "venueName": "Apex Senior Center- Salem/saunders/Seaboard",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center salem & saunders rooms": {
+    "venueName": "Apex Senior Center Salem & Saunders Rooms",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::lobby": {
+    "venueName": "Lobby",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::hunter hughes": {
+    "venueName": "Hunter Hughes",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::senior center- pottery studio": {
+    "venueName": "Senior Center- Pottery Studio",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::jmbcc": {
+    "venueName": "JMBCC",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::gym 2": {
+    "venueName": "Gym 2",
+    "town": "apex",
+    "address": "Apex, Wake County, North Carolina, 27502, United States",
+    "lat": 35.732535,
+    "lng": -78.850552
+  },
+  "apex::pinnacle & zenith rooms": {
+    "venueName": "Pinnacle & Zenith Rooms",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::apex senior center- salem": {
+    "venueName": "Apex Senior Center- Salem",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::apex senior center- saunders": {
+    "venueName": "Apex Senior Center- Saunders",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
+  },
+  "apex::american tobacco trail": {
+    "venueName": "American Tobacco Trail",
+    "town": "apex",
+    "address": "American Tobacco Trail, Apex, Wake County, North Carolina, United States",
+    "lat": 35.745886,
+    "lng": -78.927727
+  },
+  "apex::hemlock nature preserve": {
+    "venueName": "Hemlock Nature Preserve",
+    "town": "apex",
+    "address": "Hemlock Bluffs Nature Preserve, 2616, Cary, Wake County, North Carolina, 27518, United States",
+    "lat": 35.725319,
+    "lng": -78.7846
+  },
+  "apex::jordan lake state recreation area": {
+    "venueName": "Jordan Lake State Recreation Area",
+    "town": "apex",
+    "address": "Jordan Lake State Recreation Area, 280, Apex, Chatham County, North Carolina, 27523, United States",
+    "lat": 35.676083,
+    "lng": -79.053608
+  }
+}
