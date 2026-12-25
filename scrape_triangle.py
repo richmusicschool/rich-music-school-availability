@@ -255,6 +255,12 @@ def count_meetings(start_iso, end_iso, days_canon):
 
 def parse_ages(age_text, min_y=None, min_m=None, max_y=None, max_m=None):
     """Return (min_age_float, max_age_float, clean_age_text)."""
+    # ActiveNet sends 0/0/0/0 when the numeric age fields are blank; the real age is then in the text
+    # ("Any" = all ages, or "At least 5 but less than 12y ..."). Treating 0/0 as an age made those
+    # classes "0-0 mos", which matched only age 0.
+    if (min_y or 0) == 0 and (min_m or 0) == 0 and (max_y or 0) == 0 and (max_m or 0) == 0:
+        min_y = max_y = None
+        min_m = max_m = None
     if min_y is not None or max_y is not None:
         mn = (min_y or 0) + (min_m or 0) / 12.0 if min_y is not None else None
         mx = (max_y or 0) + (max_m or 0) / 12.0 if max_y is not None else None
@@ -453,26 +459,186 @@ def parse_webtrac_instructor(html_text):
     return ""
 
 
-def normalize_category(title, raw_cat="", sub_cat="", min_age=None, max_age=None):
-    blob = f"{title} {raw_cat} {sub_cat}".lower()
-    if re.search(r"\b(camp|camps|track[\s-]?out|teacher workday|school'?s out|summer camp|holiday camp|winter break|spring break)\b", blob):
-        return "camps"
-    if re.search(r"\b(swim|swimming|aquatic|aquatics|pool|lifeguard|water safety|water polo|diving)\b", blob):
-        return "swim"
-    if re.search(r"\b(music|piano|guitar|violin|ukulele|drum|drums|singing|voice|vocal|choir|band|orchestra|instrument|songwriting|musical)\b", blob):
-        return "music"
-    if re.search(r"\b(dance|ballet|tap|jazz|hip[\s-]?hop|contemporary|lyrical|pointe|ballroom|zumba|bollywood|bharatanatyam|irish dance|clogging)\b", blob):
-        return "dance"
-    if re.search(r"\b(stem|steam|coding|code|robot|robotics|lego|minecraft|python|scratch|science|engineering|3d print|tech|technology|computer|electronics|chess|math|astronomy|rocket)\b", blob):
-        return "stem"
-    if re.search(r"\b(art|arts|paint|painting|draw|drawing|sketch|pottery|ceramic|ceramics|clay|sculpt|craft|crafts|sewing|crochet|knit|theater|theatre|drama|acting|improv|cartoon|manga|anime|photography|film|watercolor|pastel|acrylic)\b", blob):
-        return "art"
-    if re.search(r"\b(sport|sports|athletic|athletics|soccer|basketball|baseball|softball|tennis|pickleball|volleyball|football|flag football|lacrosse|golf|karate|taekwondo|martial|judo|ninjutsu|jiu[\s-]?jitsu|fencing|archery|badminton|gymnastic|gymnastics|tumbling|cheer|cheerleading|skate|skateboard|track|cross country|wrestling|hockey|cricket|fitness|yoga|running|climb|climbing)\b", blob):
-        return "sports"
-    if (max_age is not None and max_age <= 5) or re.search(r"\b(toddler|preschool|pre-k|prek|tot|tots|mommy|daddy|parent[\s&-]+child|parent[\s&-]+tot|baby|infant|ready set go)\b", blob):
-        return "toddler"
-    return "other"
+# ------------------------------------------------------------ Before & After Care category
+# Brandon (Dec 24, 2026, revised): keep before-care / after-care programs, but put them in their own
+# category "care" (Before & After Care) so visitors can filter them in or out.
+# Matches Holly Springs "Before School"/"After School" categories (AS CARE / BS CARE tracks),
+# Morrisville "Afterschool - 2026-2027" / "Before School - 2026-2027", and explicit BC/AC/"before care"/"after care".
+# Does NOT match real classes like "After School Art", "Afterschool Art with Ms. Claudia", "Tree Care", "Afternoon Bridge".
+_CARE_TITLE = re.compile(
+    r"\b(?:before|after)[\s-]*care\b"
+    r"|^\s*\d*\s*(?:AS|BS)\s+(?:CARE|YR\s+REG)\b"
+    r"|^\s*(?:before[\s-]*school|after[\s-]*school)\s*[-:\u2013]\s*\d{4}"
+    r"|^\s*(?:BC|AC)\b[\s:\-]",
+    re.I,
+)
+_CARE_CATEGORY = re.compile(r"^\s*(?:before|after)[\s-]*school\s*$", re.I)
 
+
+def is_care_program(c):
+    title = c.get("title") or ""
+    raw = c.get("rawCategory") or ""
+    if _CARE_CATEGORY.match(raw):
+        return True
+    if _CARE_TITLE.search(title):
+        return True
+    return False
+
+
+def normalize_category(title, raw_cat="", sub_cat="", min_age=None, max_age=None):
+    """Activity-type category (never an age group). Title keywords win; the town's own
+    category is used as a fallback. Age is handled only by the Age box on the page."""
+    t = (title or "").lower()
+    rc = f"{raw_cat or ''} {sub_cat or ''}".lower()
+
+    def has(pattern, s):
+        return re.search(pattern, s) is not None
+
+    # Before & After Care FIRST, before any activity keyword. Holly Springs "AS CARE Track 1"
+    # matched the old Sports rule because of the word "Track", and Morrisville
+    # "Afterschool - 2026-2027" fell through to Sports via its source category "Fitness".
+    if is_care_program({"title": title or "", "rawCategory": raw_cat or ""}) or is_care_program({"title": title or "", "rawCategory": sub_cat or ""}):
+        return "care"
+
+    # Known titles whose words collide with another activity keyword.
+    if has(r"\bbook club\b", t):
+        return "lifeskills"
+    if has(r"\bkindergarten readiness\b", t):
+        return "other"
+    if has(r"\bartificial intelligence\b|\bios:", t):
+        return "stem"
+    if has(r"editing and sharing your .*photos|photos", t) and has(r"android|iphone|ipad", t):
+        return "art"
+    if has(r"travel chat|taste of the big easy", t):
+        return "social"
+    if has(r"coffee 201|coffee: its history", t):
+        return "cooking"
+    if has(r"\bbase camp\b", t):
+        return "outdoors"
+    if has(r"\bjoad\b", t):
+        return "sports"
+    if has(r"\bgraceful expressions\b", t) and not has(r"dance|ballet|hip[\s-]?hop|tumble", t):
+        return "dance"
+    if has(r"\b(act now|act & sing|play reading|mini-musical|musical theatre|reader'?s theatre)\b", t):
+        return "art"
+    if has(r"\b(stitch|paper craft\w*|handmade cards|yarn|crochet|knit)\b", t):
+        return "art"
+    if has(r"\b(kindergym|rev\+flow)\b", t):
+        return "fitness" if has(r"rev\+flow", t) else "sports"
+    if has(r"\b(singers|choir)\b", t):
+        return "music"
+    if has(r"\b(scarf dyeing|flower arranging|fabric and friends|bloom & create)\b", t):
+        return "art"
+
+
+    # Tone and Sculpt is a workout, not clay sculpture.
+    if has(r"\btone and sculpt\b|\btrapfit\b", t):
+        return "fitness"
+    if has(r"\bscene work\b", t):
+        return "art"
+    if has(r"\b(birds of prey|let'?s talk green)\b", t):
+        return "outdoors"
+    if has(r"\bping pong\b", t):
+        return "sports"
+    if has(r"\b(iphone|ipad|android|ios:)\b", t) and not has(r"photo", t):
+        return "stem"
+    if has(r"\bfull body composition\b", t):
+        return "fitness"
+
+    # Games & Cards before Fitness, so "Mahjong Meetup: Bootcamp" is not a workout.
+    if has(r"mah[\s-]?jongg?|mahjong|\bbridge\b|\bchess\b|\bdominoes\b|\brummikub\b|\bbunco\b|\bbingo\b|\bcanasta\b|\bpinochle\b|\beuchre\b|\bpoker\b|\bscrabble\b|\bcribbage\b|\bboard games?\b|\btrivia\b|dungeons\s*&\s*dragons|\bd&d\b|\bpokemon\b|\bpuzzles?\b|\bcrokinole\b|\bcards?\s*&\s*games\b|\bfun\s*&\s*games\b|\bopen cards\b|\bopen games\b|\bcard time\b|\bpotluck\s*&\s*games\b", t):
+        return "games"
+
+    # Social event dances / balls, before the Dance class rule.
+    if has(r"\bsnow ball\b|daddy daughter|sneaker ball|\bprom\b", t):
+        return "social"
+    # Day trips, before Art, so "Day Trip: ... Art" is still a trip.
+    if has(r"\bday trip\b|\bsenior trips?\b|\bteen trips?\b|\bout and about\b|\bexcursions?\b", t) or has(r"\bday trip\b", rc):
+        return "social"
+
+    # Camps / track-out (program format)
+    if has(r"\b(camp|camps|track[\s-]?out|trackout|teacher workday|school'?s out|summer camp|holiday camp|winter break camp|spring break camp)\b", t) \
+            or has(r"\b(camp|camps|track[\s-]?out|track out and teacher workdays)\b", rc):
+        if not has(r"\bcampfire\b", t):
+            return "camps"
+    # Cooking & Baking. Outdoor cooking skills and Catch N Cook stay Outdoors.
+    if has(r"\bcooking\b|\bcook\b|\bbaking\b|\bbake\b|\bculinary\b|\bchefs?\b|\bkitchen\b|\bdumplings?\b|\bpretzels?\b|cinnamon rolls?|hand pies?|\bespresso\b|\blattes?\b|\bbarista\b|\bcupcakes?\b|\bpizzas?\b|\bsushi\b|\brecipes?\b|flavours of ukraine|crumb and cream|golden chefs|bagel cafe|stir it up|mini chef|cookie decorating|\bgalette\b|\bcalzones?\b|\bmochi\b|chili challenge", t) \
+            and not has(r"outdoor cooking|catch n cook|cake painting|espresso reads", t):
+        return "cooking"
+
+    # Swim / aquatics
+    if has(r"\b(swim|swims|swimming|aquatic|aquatics|lifeguard|water safety|water polo|diving|pool)\b", t) or has(r"\baquatics?\b", rc):
+        return "swim"
+    # Martial arts (before art, because "martial arts" contains "arts")
+    if has(r"\b(karate|tae[\s-]?kwon[\s-]?do|taekwondo|hapkido|martial|ninjutsu|judo|jiu[\s-]?jitsu|jujitsu|kung[\s-]?fu|aikido|sword)\b", t):
+        return "martial"
+    # Aerial classes are Fitness, even if a title also says arts, dance, or hoop.
+    if has(r"\baerial\b|\baerial silks?\b|\bsilks\b|\bhammock\b|\blyra\b|\btrapeze\b", t) and not has(r"\bscarf\b", t):
+        return "fitness"
+
+    # Fitness / wellness movement
+    if has(r"\b(fitness|fit|yoga|pilates|barre|strength|cardio|hiit|bootcamp|boot camp|tai chi|qi gong|qigong|aerobics|conditioning|wellness|workout|meditation|sound bath|stretch\w*|circuit|pound|refit|aerial|zumba|sit and be fit|in motion|seniorcize|steel strong)\b", t) \
+            and not has(r"\bmahjong\b", t) \
+            and not (has(r"\bdance\b", t) and not has(r"\b(zumba|fitness|workout|yoga|pilates)\b", t)) \
+            and not has(r"\b(tech saturdays|iphone|apple watch|computer)\b", t):
+        return "fitness"
+    # Dance
+    if has(r"(dance|dancing|\bballet|tap|jazz|hip[\s-]?hop|contemporary|lyrical|pointe|ballroom|bollywood|bharatanatyam|clogging|swing era|line danc\w*|cheer|cheerleading|tumbling|tumble)\b", t) \
+            and not has(r"\b(yoga|pilates)\b", t):
+        return "dance"
+    # Music
+    if has(r"\b(music|piano|guitar|violin|ukulele|drum|drums|drumming|singing|sing|voice|vocal|choir|band|orchestra|instrument|instrumental|songwriting|songbook|beatmaking|melodies|rhythms)\b", t) \
+            and not has(r"\bmusical theat\w*\b", t):
+        return "music"
+    # Arts, crafts, theatre
+    if has(r"\b(art|arts|paint|painting|draw|drawing|sketch|pottery|ceramic|ceramics|clay|sculpt|sculpting|craft|crafts|crafty|sewing|crochet|knit|knitting|theater|theatre|drama|acting|improv|cartoon|manga|anime|photography|film|watercolor|pastel|acrylic|quilting|scrapbooking|basket weaving|textiles|mud flings|broadway|playhouse|main stage|storytime|take a bow|actor'?s studio)\b", t) \
+            and not has(r"\bmartial arts?\b", t):
+        return "art"
+    # STEM / tech
+    if has(r"\b(stem|steam|coding|code|robot|robots|robotics|robothink|lego|minecraft|python|scratch|science|engineering|3d print\w*|technology|technologies|computer|computers|electronics|chess|math|astronomy|rocket|rockets|ai|google|windows|tech)\b", t):
+        return "stem"
+    # Sports
+    if has(r"\b(sport|sports|athletic|athletics|soccer|basketball|baseball|softball|t-ball|tee ball|tennis|pickleball|volleyball|football|lacrosse|golf|fencing|archery|badminton|gymnastic|gymnastics|skate|skateboard|skating|hockey|cricket|running|climbing|bowling|disc golf|multi-sport|kidokinetics|sportsplay)\b", t):
+        return "sports"
+    # Outdoors / nature
+    if has(r"\b(nature|outdoor|outdoors|hike|hikes|hiking|fishing|fish|bird|birding|birding 101|wildlife|environment\w*|eco|ecology|garden\w*|kayak\w*|canoe\w*|campfire|naturalist|trail|trails|forest|tree|trees|planet|creature|creatures|moths|invasive plant)\b", t):
+        return "outdoors"
+
+
+    if has(r"american sign language|\basl\b|books club|\bscam", t):
+        return "lifeskills"
+    if has(r"\bend of life\b", t):
+        return "lifeskills"
+
+    # Social, Clubs & Trips
+    if has(r"unwind and connect|coffee and conversation|\bmovies?\b|\bmovie night\b|\bmarathon\b|\bmatinee\b|b-movies|classic tv|\bsocials?\b|\bsocial scene\b|speed[\s-]?friending|\bmeetup\b|\bpicnic\b|tea party|\btea\b|potluck|luncheon|ice cream social|newcomer|celebration|egg hunt|hangout|\bparty\b|comedy|color hunt|yard sale|mommy daughter tea|victorian tea|grandparents", t) \
+            or has(r"^(social|special events|events|day trip)\b", rc) or has(r"\bsocial\s*/", rc):
+        if not has(r"music and movement", t):
+            return "social"
+
+    # Life Skills & Seminars
+    if has(r"\bretirement\b|estate plan|\bwills?\b|\btrusts?\b|medicare|\bfinance\b|investing|babysitt|cpr|first aid|\bsafety\b|cybersecurity|genealogy|\bhistory\b|book club|book lovers|english as a second language|\basl\b|american sign language|\bspanish\b|\bfrench\b|language classes|writers club|\bpoetry\b|resources for seniors|caregiver|empowered aging|health talk|blood pressure|scams?\b|aging|dementia|declutter|downsizing|next-of-kin|legal|solo business|senior center|hearing clinic|mental health|diabetes|gut talk|happy gut|healthy lungs|stay longer|rehab screening|belly bliss|herbs for|digital health|driver|driving|end of life|balance workshop|aching knees|itchy skin|afib|live at home|parkinson|memory cafe|support group", t) \
+            or has(r"\blife skills\b|\beducation\s*/\s*senior\b", rc):
+        return "lifeskills"
+
+    # Fallback: the town's own category, mapped to an activity type
+    if has(r"\b(camp|camps|track out)\b", rc):
+        return "camps"
+    if has(r"\b(dance)\b", rc):
+        return "dance"
+    if has(r"\b(music|performing arts/music)\b", rc):
+        return "music"
+    if has(r"\b(art|arts|visual arts|studio arts|theatre|drama|crafts)\b", rc) and not has(r"performing arts", rc):
+        return "art"
+    if has(r"\b(fitness|wellness)\b", rc):
+        return "fitness"
+    if has(r"\b(athletic|athletics|sports|tennis|pickleball)\b", rc):
+        return "sports"
+    if has(r"\b(technology|stem)\b", rc):
+        return "stem"
+    if has(r"\b(nature|outdoor|environmental)\b", rc):
+        return "outdoors"
+    return "other"
 
 def parse_cost_webtrac(cost_str):
     """Parse WebTrac Cost cell like '$10.00/$13.00', '$50.00', 'Free' -> (res, non_res)."""
@@ -1514,6 +1680,15 @@ def main():
         cache_path = sibling if os.path.exists(sibling) else GEOCODE_CACHE
     cache, geocoded_cnt = geocode_classes(all_classes, cache_path=cache_path, skip_geocode=args.skip_geocode)
 
+    # Keep Before Care / After Care programs, categorized as "Before & After Care".
+    care_count = 0
+    for c in all_classes:
+        if is_care_program(c):
+            c["category"] = "care"
+            care_count += 1
+    if care_count:
+        log(f"Categorized {care_count} Before Care / After Care programs as Before & After Care")
+
     # Safety net: same in-session rule again (the page also applies it dynamically by ET date).
     before = len(all_classes)
     all_classes = [c for c in all_classes if not started_unregistrable(c, today_iso)]
@@ -1522,6 +1697,12 @@ def main():
 
     # Sort deterministically by town, startDate, title
     all_classes.sort(key=lambda c: (c["town"], c["startDate"] or "9999-99-99", c["title"]))
+
+    # Recount per-town totals after the in-session filter.
+    for tk, meta in sources.items():
+        if isinstance(meta, dict) and meta.get("ok"):
+            meta["count"] = sum(1 for c in all_classes if c["town"] == tk)
+            meta["carePrograms"] = sum(1 for c in all_classes if c["town"] == tk and c.get("category") == "care")
 
     aud = {}
     for c in all_classes:
