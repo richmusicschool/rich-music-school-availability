@@ -4,8 +4,8 @@
   "geocodedClasses": 1845,
   "audienceCounts": {
     "adult": 825,
-    "youth": 1104,
-    "all": 127
+    "youth": 1107,
+    "all": 124
   },
   "sources": {
     "cary": {
@@ -39419,9 +39419,9 @@
       "title": "Firebird Cheer & Dance (Age 6 - 7), Session 4",
       "category": "dance",
       "rawCategory": "Dance",
-      "minAge": null,
-      "maxAge": null,
-      "ageText": "6 o 7",
+      "minAge": 6.0,
+      "maxAge": 7.0,
+      "ageText": "6-7",
       "days": [
         "Mon"
       ],
@@ -39439,7 +39439,7 @@
       "activityCode": "DANCE024-04",
       "registrationUrl": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=DANCE024-04&display=listing",
       "deepLink": false,
-      "audience": "all",
+      "audience": "youth",
       "instructor": "Gislaine Uenoyama",
       "dropIn": false,
       "regClosed": false
@@ -41964,9 +41964,9 @@
       "title": "Adaptive Egg Hunt",
       "category": "social",
       "rawCategory": "Specialized Recreation",
-      "minAge": null,
-      "maxAge": null,
-      "ageText": "10 and Under",
+      "minAge": 0.0,
+      "maxAge": 10.0,
+      "ageText": "Up to 10",
       "days": [
         "Fri"
       ],
@@ -41984,7 +41984,7 @@
       "activityCode": "SPEC0006-S101",
       "registrationUrl": "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=SPEC0006-S101&display=listing",
       "deepLink": false,
-      "audience": "all",
+      "audience": "youth",
       "instructor": "",
       "dropIn": false,
       "regClosed": false
@@ -45139,9 +45139,9 @@
       "title": "Sing It! Group Voice Lessons (Ages 10 - 12)",
       "category": "music",
       "rawCategory": "Music",
-      "minAge": null,
-      "maxAge": null,
-      "ageText": "",
+      "minAge": 10.0,
+      "maxAge": 12.0,
+      "ageText": "10-12",
       "days": [
         "Sun"
       ],
@@ -45159,7 +45159,7 @@
       "activityCode": "1423406-02",
       "registrationUrl": "https://nchollyspringsweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=1423406-02&display=listing",
       "deepLink": false,
-      "audience": "all",
+      "audience": "youth",
       "instructor": "",
       "dropIn": false,
       "regClosed": false

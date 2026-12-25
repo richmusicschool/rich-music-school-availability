@@ -40,7 +40,7 @@ TIMEOUT = 35
 RETRIES = 2
 WORKERS = 4  # polite concurrency for ActiveNet
 WEBTRAC_WORKERS = 1  # sequential WebTrac requests; parallel hits trigger Cloudflare 403s
-WEBTRAC_IMPERSONATIONS = ("chrome120", "chrome116", "firefox160", "chrome")
+WEBTRAC_IMPERSONATIONS = ("chrome120", "chrome116", "chrome110", "firefox160", "chrome")
 WEBTRAC_PLAYWRIGHT = False
 WEBTRAC_DELAY = 0.25
 
@@ -198,10 +198,16 @@ class PlaywrightWebTracFetcher:
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
-        self._browser = self._pw.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
-        )
+        launch_kwargs = {
+            "headless": True,
+            "args": ["--disable-blink-features=AutomationControlled"],
+        }
+        try:
+            # Prefer installed Chrome so GitHub runners use new headless, not the
+            # more detectable chrome-headless-shell build.
+            self._browser = self._pw.chromium.launch(channel="chrome", **launch_kwargs)
+        except Exception:
+            self._browser = self._pw.chromium.launch(**launch_kwargs)
 
     def close(self):
         for obj_name in ("_context", "_browser"):
@@ -221,8 +227,9 @@ class PlaywrightWebTracFetcher:
         self._page = None
         self._host = None
 
-    def _wait_until_clear(self, timeout_s=25):
+    def _wait_until_clear(self, timeout_s=20):
         deadline = time.time() + timeout_s
+        html = ""
         while time.time() < deadline:
             try:
                 title = self._page.title()
@@ -230,10 +237,16 @@ class PlaywrightWebTracFetcher:
             except Exception:
                 time.sleep(0.5)
                 continue
-            if not is_blocked_html(html, 200) and "Just a moment" not in title and "Attention Required" not in title:
+            # Hard WAF blocks will not clear by waiting.
+            if "Attention Required" in title or "Sorry, you have been blocked" in (html or "")[:4000]:
+                return html
+            if not is_blocked_html(html, 200) and "Just a moment" not in title:
                 return html
             time.sleep(1)
-        return self._page.content()
+        try:
+            return self._page.content()
+        except Exception:
+            return html
 
     def _ensure_host(self, url):
         host = url.split("/")[2]
@@ -253,16 +266,17 @@ class PlaywrightWebTracFetcher:
             ),
         )
         self._page = self._context.new_page()
+        self._page.set_default_timeout(TIMEOUT * 1000)
         self._page.add_init_script(
             "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
         )
-        self._host = host
         warmup = f"https://{host}/webtrac/web/search.html?module=AR&display=Detail"
         log(f"  [webtrac] Playwright warmup {host}")
         self._page.goto(warmup, wait_until="domcontentloaded", timeout=TIMEOUT * 1000)
         html = self._wait_until_clear()
         if is_blocked_html(html, 200):
             raise RuntimeError(f"Playwright warmup blocked for {host}")
+        self._host = host
 
     def get(self, url):
         self.start()
@@ -315,15 +329,19 @@ def webtrac_get_curl(url):
 
 def webtrac_get_playwright(url):
     last = None
-    for attempt in range(RETRIES + 1):
+    for attempt in range(2):
         try:
             r = get_playwright_fetcher().get(url)
             if not is_blocked_html(r.text, r.status_code):
                 time.sleep(WEBTRAC_DELAY)
                 return r
             last = f"HTTP {r.status_code}"
+            if "Attention Required" in (r.text or "")[:4000] or "Sorry, you have been blocked" in (r.text or "")[:4000]:
+                break
         except Exception as e:
             last = repr(e)
+            if "blocked" in str(e).lower():
+                break
         time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"GET failed ({last}): {url}")
 
