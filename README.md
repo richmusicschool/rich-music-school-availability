@@ -2,7 +2,7 @@
 
 Plain-Python scraper (no AI) that checks live open seats / waitlist status for the
 classes shown in the Class Finder and publishes them as a small JSON file.
-GitHub Actions runs it every 6 hours and commits `docs/availability.json` only when
+GitHub Actions runs it once a day at 9:00 AM EST and commits `docs/availability.json` only when
 something changed. GitHub Pages serves that file, and the Class Finder reads it.
 
 ## Files
@@ -12,7 +12,7 @@ something changed. GitHub Pages serves that file, and the Class Finder reads it.
 | `scrape_availability.py` | The scraper |
 | `classes.json` | Class list (codes, register URLs, Noto section ids). **On a session swap, update this file only.** URLs must match the Class Finder register links exactly. |
 | `docs/availability.json` | Output, served by GitHub Pages |
-| `.github/workflows/update-availability.yml` | Runs every 6 hours + manual "Run workflow" button |
+| `.github/workflows/update-availability.yml` | Runs daily at 9:00 AM EST + manual "Run workflow" button |
 | `requirements.txt` | `curl_cffi` (the town WebTrac sites block plain HTTP clients with Cloudflare; curl_cffi looks like Chrome, no browser needed) |
 
 ## Sources

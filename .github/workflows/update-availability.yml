@@ -2,7 +2,7 @@ name: Update class availability
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # every 6 hours (UTC)
+    - cron: '0 14 * * *'    # daily at 9:00 AM EST (14:00 UTC)
   workflow_dispatch:        # "Run workflow" button in the Actions tab
 
 permissions:
