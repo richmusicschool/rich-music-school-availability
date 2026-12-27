@@ -2,21 +2,26 @@
 """
 Triangle Kids Activity Finder - 5-Town Scraper (plain Python, no AI).
 
-Scrapes upcoming kids/youth/teen parks & recreation classes from:
+Fetches upcoming parks & recreation classes from:
+  - Morrisville    (ActiveNet REST API: anc.apm.activecommunities.com/mprplaymorr)
+  - Apex           (ActiveNet REST API: anc.apm.activecommunities.com/apexparksrecculres)
   - Cary           (WebTrac: nccaryweb.myvscloud.com)
   - Holly Springs  (WebTrac: nchollyspringsweb.myvscloud.com)
   - Fuquay-Varina  (WebTrac: ncfuquayvarinaweb.myvscloud.com)
-  - Morrisville    (ActiveNet REST API: anc.apm.activecommunities.com/mprplaymorr)
-  - Apex           (ActiveNet REST API: anc.apm.activecommunities.com/apexparksrecculres)
+
+ActiveNet towns are scraped with honestly identified HTTP requests.
+WebTrac portals sit behind Cloudflare. This scraper uses the same plain HTTP
+client and does not impersonate a browser or bypass Cloudflare. When a WebTrac
+town is blocked, existing seasonal listings in the previous output file are
+kept, live seat-count fields are cleared, and per-class detail-page lookups
+are skipped.
 
 Outputs normalized JSON to classes.json and caches geocoded venues in venue_coords.json.
 
 Usage:
   python3 scrape_triangle.py [--out classes.json] [--strict] [--skip-counts] [--skip-geocode]
-  python3 scrape_triangle.py --webtrac-playwright [--out docs/triangle-classes.json] [--strict]
 """
 import argparse
-import atexit
 import html as html_lib
 import json
 import os
@@ -29,8 +34,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import requests
 from bs4 import BeautifulSoup
-from curl_cffi import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OUT = os.path.join(HERE, "classes.json")
@@ -39,10 +44,21 @@ GEOCODE_CACHE = os.path.join(HERE, "venue_coords.json")
 TIMEOUT = 35
 RETRIES = 2
 WORKERS = 4  # polite concurrency for ActiveNet
-WEBTRAC_WORKERS = 1  # sequential WebTrac requests; parallel hits trigger Cloudflare 403s
-WEBTRAC_IMPERSONATIONS = ("chrome120", "chrome116", "chrome110", "firefox160", "chrome")
-WEBTRAC_PLAYWRIGHT = False
-WEBTRAC_DELAY = 0.25
+REQUEST_PAUSE = 0.35  # seconds between sequential requests
+USER_AGENT = (
+    "TriangleClassFinder/1.0 "
+    "(+https://github.com/richmusicschool/rich-music-school-availability; "
+    "public parks and recreation class listings)"
+)
+DEFAULT_HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+WEBTRAC_BLOCK_NOTE = (
+    "WebTrac is behind Cloudflare; listings preserved from the previous snapshot "
+    "without live seat counts"
+)
 
 WEBTRAC_TOWNS = {
     "cary": {
@@ -135,19 +151,13 @@ KNOWN_ADDRESSES = {
 }
 
 _local = threading.local()
-_pw_fetcher = None
-_webtrac_playwright_failed = False
-
-
-class HtmlResponse:
-    def __init__(self, text, status_code=200):
-        self.text = text
-        self.status_code = status_code
 
 
 def get_session():
     if not hasattr(_local, "s"):
-        _local.s = requests.Session(impersonate="chrome")
+        s = requests.Session()
+        s.headers.update(DEFAULT_HEADERS)
+        _local.s = s
     return _local.s
 
 
@@ -167,224 +177,53 @@ def is_blocked_html(text, status_code=200):
         "Just a moment" in head
         or "Attention Required" in head
         or "Sorry, you have been blocked" in head
+        or "cf-browser-verification" in head
+        or "challenge-platform" in head
     )
 
 
-def get_webtrac_session(url, impersonate):
-    # myvscloud.com sets Cloudflare cookies on a shared parent domain; reusing one
-    # session across Cary / Fuquay / Holly Springs caused later hosts to 403.
-    host = url.split("/")[2]
-    if not hasattr(_local, "webtrac_sessions"):
-        _local.webtrac_sessions = {}
-    key = (host, impersonate)
-    if key not in _local.webtrac_sessions:
-        _local.webtrac_sessions[key] = requests.Session(impersonate=impersonate)
-    return _local.webtrac_sessions[key]
+def is_blocked_error(err):
+    msg = str(err or "").lower()
+    return any(tok in msg for tok in ("403", "429", "503", "just a moment", "attention required", "blocked", "cloudflare"))
 
 
-class PlaywrightWebTracFetcher:
-    """One Chromium browser; a fresh context per WebTrac host so clearance cookies stay isolated."""
-
-    def __init__(self):
-        self._pw = None
-        self._browser = None
-        self._context = None
-        self._page = None
-        self._host = None
-
-    def start(self):
-        if self._browser:
-            return
-        from playwright.sync_api import sync_playwright
-
-        self._pw = sync_playwright().start()
-        launch_kwargs = {
-            "headless": True,
-            "args": ["--disable-blink-features=AutomationControlled"],
-        }
-        try:
-            # Prefer installed Chrome so GitHub runners use new headless, not the
-            # more detectable chrome-headless-shell build.
-            self._browser = self._pw.chromium.launch(channel="chrome", **launch_kwargs)
-        except Exception:
-            self._browser = self._pw.chromium.launch(**launch_kwargs)
-
-    def close(self):
-        for obj_name in ("_context", "_browser"):
-            obj = getattr(self, obj_name)
-            if obj is not None:
-                try:
-                    obj.close()
-                except Exception:
-                    pass
-                setattr(self, obj_name, None)
-        if self._pw is not None:
-            try:
-                self._pw.stop()
-            except Exception:
-                pass
-            self._pw = None
-        self._page = None
-        self._host = None
-
-    def _wait_until_clear(self, timeout_s=20):
-        deadline = time.time() + timeout_s
-        html = ""
-        while time.time() < deadline:
-            try:
-                title = self._page.title()
-                html = self._page.content()
-            except Exception:
-                time.sleep(0.5)
-                continue
-            # Hard WAF blocks will not clear by waiting.
-            if "Attention Required" in title or "Sorry, you have been blocked" in (html or "")[:4000]:
-                return html
-            if not is_blocked_html(html, 200) and "Just a moment" not in title:
-                return html
-            time.sleep(1)
-        try:
-            return self._page.content()
-        except Exception:
-            return html
-
-    def _ensure_host(self, url):
-        host = url.split("/")[2]
-        if self._host == host and self._context and self._page:
-            return
-        if self._context is not None:
-            try:
-                self._context.close()
-            except Exception:
-                pass
-        self._context = self._browser.new_context(
-            locale="en-US",
-            viewport={"width": 1366, "height": 768},
-            user_agent=(
-                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            ),
-        )
-        self._page = self._context.new_page()
-        self._page.set_default_timeout(TIMEOUT * 1000)
-        self._page.add_init_script(
-            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
-        )
-        warmup = f"https://{host}/webtrac/web/search.html?module=AR&display=Detail"
-        log(f"  [webtrac] Playwright warmup {host}")
-        self._page.goto(warmup, wait_until="domcontentloaded", timeout=TIMEOUT * 1000)
-        html = self._wait_until_clear()
-        if is_blocked_html(html, 200):
-            raise RuntimeError(f"Playwright warmup blocked for {host}")
-        self._host = host
-
-    def get(self, url):
-        self.start()
-        self._ensure_host(url)
-        # Prefer the browser cookie jar via the context request API after warmup.
-        try:
-            resp = self._context.request.get(url, timeout=TIMEOUT * 1000)
-            text = resp.text()
-            if not is_blocked_html(text, resp.status):
-                return HtmlResponse(text, resp.status)
-        except Exception:
-            pass
-        self._page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT * 1000)
-        html = self._wait_until_clear()
-        if is_blocked_html(html, 200):
-            raise RuntimeError(f"Playwright fetch blocked: {url}")
-        return HtmlResponse(html, 200)
-
-
-def get_playwright_fetcher():
-    global _pw_fetcher
-    if _pw_fetcher is None:
-        _pw_fetcher = PlaywrightWebTracFetcher()
-        atexit.register(_pw_fetcher.close)
-    return _pw_fetcher
-
-
-def webtrac_get_curl(url):
-    last = None
-    impersonations = list(WEBTRAC_IMPERSONATIONS)
-    current = getattr(_local, "webtrac_impersonate", impersonations[0])
-    if current in impersonations:
-        impersonations.remove(current)
-        impersonations.insert(0, current)
-    for impersonate in impersonations:
-        # One retry per fingerprint; rotating too aggressively can escalate a Cloudflare block.
-        for attempt in range(2):
-            try:
-                r = get_webtrac_session(url, impersonate).get(url, timeout=TIMEOUT)
-                if not is_blocked_html(r.text, r.status_code):
-                    _local.webtrac_impersonate = impersonate
-                    time.sleep(WEBTRAC_DELAY)
-                    return HtmlResponse(r.text, r.status_code)
-                last = f"HTTP {r.status_code}"
-            except Exception as e:
-                last = repr(e)
-            time.sleep(1.2 * (attempt + 1))
-    raise RuntimeError(f"GET failed ({last}): {url}")
-
-
-def webtrac_get_playwright(url):
-    last = None
-    for attempt in range(2):
-        try:
-            r = get_playwright_fetcher().get(url)
-            if not is_blocked_html(r.text, r.status_code):
-                time.sleep(WEBTRAC_DELAY)
-                return r
-            last = f"HTTP {r.status_code}"
-            if "Attention Required" in (r.text or "")[:4000] or "Sorry, you have been blocked" in (r.text or "")[:4000]:
-                break
-        except Exception as e:
-            last = repr(e)
-            if "blocked" in str(e).lower():
-                break
-        time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"GET failed ({last}): {url}")
-
-
-def webtrac_get(url):
-    global _webtrac_playwright_failed
-    if WEBTRAC_PLAYWRIGHT and not _webtrac_playwright_failed:
-        try:
-            return webtrac_get_playwright(url)
-        except Exception as e:
-            log(f"  [webtrac] Playwright failed ({e}); falling back to curl_cffi")
-            _webtrac_playwright_failed = True
-    try:
-        return webtrac_get_curl(url)
-    except Exception as curl_err:
-        if _webtrac_playwright_failed or WEBTRAC_PLAYWRIGHT:
-            raise
-        log(f"  [webtrac] curl_cffi blocked ({curl_err}); trying Playwright Chromium")
-        return webtrac_get_playwright(url)
+def _pause():
+    time.sleep(REQUEST_PAUSE)
 
 
 def http_get(url, headers=None):
-    if is_webtrac_url(url):
-        return webtrac_get(url)
     last = None
-    for attempt in range(RETRIES + 1):
+    merged = dict(DEFAULT_HEADERS)
+    if headers:
+        merged.update(headers)
+    # WebTrac Cloudflare blocks are not retried with alternate clients.
+    attempts = 1 if is_webtrac_url(url) else (RETRIES + 1)
+    for attempt in range(attempts):
         try:
-            r = get_session().get(url, headers=headers, timeout=TIMEOUT)
-            if r.status_code == 200 and "Just a moment" not in r.text[:3000]:
+            r = get_session().get(url, headers=merged, timeout=TIMEOUT)
+            if r.status_code == 200 and not is_blocked_html(r.text, r.status_code):
+                _pause()
                 return r
             last = f"HTTP {r.status_code}"
+            if is_webtrac_url(url) and (r.status_code in (403, 429, 503) or is_blocked_html(r.text, r.status_code)):
+                break
         except Exception as e:
             last = repr(e)
-        time.sleep(1.2 * (attempt + 1))
+        if attempt + 1 < attempts:
+            time.sleep(1.2 * (attempt + 1))
     raise RuntimeError(f"GET failed ({last}): {url}")
 
 
 def http_post_json(url, payload, headers=None):
     last = None
+    merged = dict(DEFAULT_HEADERS)
+    if headers:
+        merged.update(headers)
     for attempt in range(RETRIES + 1):
         try:
-            r = get_session().post(url, json=payload, headers=headers, timeout=TIMEOUT)
+            r = get_session().post(url, json=payload, headers=merged, timeout=TIMEOUT)
             if r.status_code == 200:
+                _pause()
                 return r
             last = f"HTTP {r.status_code}"
         except Exception as e:
@@ -700,18 +539,6 @@ def started_unregistrable(c, today_iso):
     return True
 
 
-def parse_webtrac_instructor(html_text):
-    soup = BeautifulSoup(html_text, "html.parser")
-    for st in soup.find_all("strong"):
-        if "instructor" in st.get_text(" ", strip=True).lower():
-            box = st.parent.find_next_sibling() if st.parent else None
-            if box is None:
-                continue
-            parts = [x for x in box.get_text("|", strip=True).split("|")]
-            return clean_instructor(parts)
-    return ""
-
-
 # ------------------------------------------------------------ Before & After Care category
 # Brandon (Dec 24, 2026, revised): keep before-care / after-care programs, but put them in their own
 # category "care" (Before & After Care) so visitors can filter them in or out.
@@ -1017,17 +844,74 @@ def parse_webtrac_page(html_text, town_key, town_label, base_url, raw_type):
     return records, truncated
 
 
-def parse_webtrac_counts(page_text):
-    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", page_text, flags=re.S)
-    t = html_lib.unescape(re.sub(r"<[^>]+>", " | ", t))
-    t = re.sub(r"(\s*\|\s*)+", " | ", t)
-    t = re.sub(r"\s+", " ", t)
-    mx = re.search(r"Overall Max Count:\s*\|?\s*(\d+)", t)
-    en = re.search(r"Overall Total Enrolled:\s*\|?\s*(\d+)", t)
-    wl = re.search(r"On Waitlist:\s*\|?\s*(\d+)", t)
-    return (int(mx.group(1)) if mx else None,
-            int(en.group(1)) if en else None,
-            int(wl.group(1)) if wl else None)
+def load_previous_payload(path):
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("classes"), list):
+            return data
+    except Exception as e:
+        log(f"[preserve] could not read previous output {path}: {e}")
+    return None
+
+
+def clear_webtrac_live_availability(cls, today_iso):
+    """Drop live seat counts so the finder does not present stale WebTrac availability as current."""
+    out = dict(cls)
+    out["spotsLeft"] = None
+    # Keep status=open for classes already in session so the finder still lists them
+    # (it hides underway classes unless status is open). Clear other live badges.
+    start = out.get("startDate")
+    underway = bool(start and start < today_iso and (not out.get("endDate") or out["endDate"] >= today_iso))
+    if underway and out.get("status") == "open" and not out.get("regClosed"):
+        out["status"] = "open"
+    else:
+        out["status"] = "unknown"
+    out["availabilityLive"] = False
+    return out
+
+
+def preserve_webtrac_town(town_key, previous_payload, today_iso, reason):
+    prev_classes = []
+    if previous_payload:
+        prev_classes = [c for c in previous_payload.get("classes") or [] if c.get("town") == town_key]
+    kept = []
+    past_excl = 0
+    started_hidden = 0
+    for raw in prev_classes:
+        c = clear_webtrac_live_availability(raw, today_iso)
+        if c.get("endDate") and c["endDate"] < today_iso:
+            past_excl += 1
+            continue
+        if started_unregistrable(c, today_iso):
+            started_hidden += 1
+            continue
+        kept.append(c)
+    log(f"[{town_key}] preserved {len(kept)} listings ({reason}); pastExcl={past_excl} startedClosedHidden={started_hidden}")
+    return kept, {
+        "ok": len(kept) > 0,
+        "count": len(kept),
+        "rawTotal": len(prev_classes),
+        "live": False,
+        "preserved": True,
+        "availability": "not-live",
+        "pastExcluded": past_excl,
+        "startedClosedHidden": started_hidden,
+        "error": None if kept else (reason or "no previous WebTrac listings to preserve"),
+        "note": WEBTRAC_BLOCK_NOTE,
+    }
+
+
+def probe_webtrac_town(cfg):
+    """One honest GET. Cloudflare 403/challenge means this town is not live-scraped."""
+    url = f"{cfg['base']}search.html?module=AR&display=Detail"
+    try:
+        r = http_get(url)
+        return True, r
+    except Exception as e:
+        return False, str(e)
 
 
 def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
@@ -1065,8 +949,9 @@ def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
                 recs = sub_recs
         return recs
 
-    # Sequential type fetches: WebTrac/Cloudflare 403s the GitHub runner when
-    # several search pages are requested in parallel.
+    # Sequential type fetches with honest HTTP only. If Cloudflare blocks the
+    # portal, the caller preserves the previous snapshot instead of retrying
+    # with a browser impersonation.
     for t in cfg["types"]:
         try:
             for rec in fetch_type(t):
@@ -1074,6 +959,8 @@ def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
         except Exception as e:
             errors.append(f"type={t}: {e}")
             log(f"  [{town_key}] ERROR type={t}: {e}")
+            if is_blocked_error(e):
+                break
 
     # Filter to upcoming youth/kids/teen classes
     youth = []
@@ -1095,63 +982,24 @@ def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
             continue
         youth.append(rec)
 
-    # Determine status & fetch exact spotsLeft for Available classes
-    def enrich_counts(rec):
+    # Listing-page Availability only. Do not open per-class enrollment-count or
+    # instructor detail pages on WebTrac.
+    def listing_status(rec):
         a = (rec["availRaw"] or "").lower()
         act = (rec["actionLabels"] or "").lower()
+        rec["spotsLeft"] = None
+        rec["instructor"] = ""
         if "waitlist" in a or ("waitlist" in act and "add to cart" not in act):
             rec["status"] = "waitlist"
-            rec["spotsLeft"] = 0
             return
         if "full" in a or "unavailable" in a or "closed" in a:
             rec["status"] = "full"
-            rec["spotsLeft"] = 0
             rec["regClosed"] = ("unavailable" in a or "closed" in a)
             return
-        if skip_counts or not rec.get("fmid"):
-            rec["status"] = "open" if "available" in a else "unknown"
-            rec["spotsLeft"] = None
-            return
-        try:
-            u = f"{base}iteminfo.html?Module=AR&FMID={rec['fmid']}&option=enrollmentcounts"
-            r = http_get(u)
-            mx, en, wl = parse_webtrac_counts(r.text)
-            if mx is not None and en is not None:
-                spots = max(mx - en, 0)
-                rec["spotsLeft"] = spots
-                if spots > 0:
-                    rec["status"] = "open"
-                elif wl and wl > 0:
-                    rec["status"] = "waitlist"
-                else:
-                    rec["status"] = "full"
-            else:
-                rec["status"] = "open" if "available" in a else "unknown"
-                rec["spotsLeft"] = None
-        except Exception:
-            rec["status"] = "open" if "available" in a else "unknown"
-            rec["spotsLeft"] = None
+        rec["status"] = "open" if "available" in a else "unknown"
 
     for rec in youth:
-        enrich_counts(rec)
-
-    # Instructor names are only on each activity's WebTrac item detail page.
-    instr_errors = [0]
-
-    def fetch_instructor(rec):
-        rec["instructor"] = ""
-        if not rec.get("fmid"):
-            return
-        try:
-            r = http_get(f"{base}iteminfo.html?Module=AR&FMID={rec['fmid']}")
-            rec["instructor"] = parse_webtrac_instructor(r.text)
-        except Exception:
-            instr_errors[0] += 1
-
-    for rec in youth:
-        fetch_instructor(rec)
-    if instr_errors[0]:
-        log(f"  [{town_key}] instructor lookups failed: {instr_errors[0]}")
+        listing_status(rec)
 
     # Finalize normalized records
     out = []
@@ -1199,6 +1047,7 @@ def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
             "instructor": rec.get("instructor", ""),
             "dropIn": False,
             "regClosed": bool(rec.get("regClosed")),
+            "availabilityLive": False,
         })
 
     kept = []
@@ -1219,6 +1068,9 @@ def fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=False):
         "ambiguousIncluded": ambig_excl,
         "pastExcluded": past_excl,
         "startedClosedHidden": started_hidden,
+        "live": len(out) > 0,
+        "preserved": False,
+        "availability": "listing-only",
         "error": "; ".join(errors[:5]) if errors and len(out) == 0 else None,
     }
 
@@ -1742,7 +1594,7 @@ def nominatim_lookup(query):
     })
     r = requests.get(
         url,
-        headers={"User-Agent": "TriangleKidsActivityFinder/1.0 (local parks rec aggregator)"},
+        headers={"User-Agent": USER_AGENT},
         timeout=15,
     )
     if r.status_code != 200:
@@ -1898,30 +1750,41 @@ def main():
     ap = argparse.ArgumentParser(description="Scrape 5-town Triangle kids/youth classes")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--strict", action="store_true", help="Exit non-zero if any town fails or returns 0 classes")
-    ap.add_argument("--skip-counts", action="store_true", help="Skip per-class WebTrac enrollment count lookups")
+    ap.add_argument("--skip-counts", action="store_true", help="Ignored; WebTrac detail-page enrollment lookups are not used")
     ap.add_argument("--skip-geocode", action="store_true", help="Skip Nominatim geocoding (use cache only)")
     ap.add_argument("--html", default=None, help="Also refresh the inline data snapshot inside this HTML file")
     ap.add_argument("--today", default=None, help="Override today's date (YYYY-MM-DD, ET)")
     ap.add_argument("--venue-cache", default=None, help="Venue coordinate cache path (default: venue_coords.json next to --out, else next to this script)")
-    ap.add_argument("--webtrac-playwright", action="store_true", help="Fetch WebTrac pages with Playwright Chromium (falls back to curl_cffi on failure)")
     args = ap.parse_args()
-
-    global WEBTRAC_PLAYWRIGHT
-    WEBTRAC_PLAYWRIGHT = bool(args.webtrac_playwright)
 
     t0 = time.time()
     today_iso = args.today or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    previous_payload = load_previous_payload(args.out)
     all_classes = []
     sources = {}
 
     for town_key, cfg in WEBTRAC_TOWNS.items():
+        reachable, probe = probe_webtrac_town(cfg)
+        if not reachable:
+            log(f"[{town_key}] honest HTTP blocked ({probe}); preserving previous listings")
+            cls_list, meta = preserve_webtrac_town(town_key, previous_payload, today_iso, str(probe))
+            all_classes.extend(cls_list)
+            sources[town_key] = meta
+            continue
         try:
-            cls_list, meta = fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=args.skip_counts)
+            cls_list, meta = fetch_webtrac_town(town_key, cfg, today_iso, skip_counts=True)
+            if not cls_list:
+                log(f"[{town_key}] honest HTTP returned 0 classes; preserving previous listings")
+                cls_list, meta = preserve_webtrac_town(
+                    town_key, previous_payload, today_iso, meta.get("error") or "0 classes from honest HTTP"
+                )
             all_classes.extend(cls_list)
             sources[town_key] = meta
         except Exception as e:
-            log(f"[{town_key}] FAILED: {e}")
-            sources[town_key] = {"ok": False, "count": 0, "error": str(e)}
+            log(f"[{town_key}] FAILED: {e}; preserving previous listings")
+            cls_list, meta = preserve_webtrac_town(town_key, previous_payload, today_iso, str(e))
+            all_classes.extend(cls_list)
+            sources[town_key] = meta
 
     for town_key, cfg in ACTIVENET_TOWNS.items():
         try:
@@ -2000,7 +1863,16 @@ def main():
         refresh_html(args.html, out)
 
     if args.strict:
-        bad = [k for k, v in sources.items() if not v.get("ok") or v.get("count", 0) == 0]
+        # ActiveNet towns must scrape live. WebTrac towns may be preserved when
+        # Cloudflare blocks honest HTTP, as long as previous listings remain.
+        bad = []
+        for k, v in sources.items():
+            if v.get("count", 0) == 0:
+                bad.append(k)
+            elif k in ACTIVENET_TOWNS and not v.get("ok"):
+                bad.append(k)
+            elif k in WEBTRAC_TOWNS and not v.get("ok") and not v.get("preserved"):
+                bad.append(k)
         if bad:
             log(f"STRICT CHECK FAILED for towns: {', '.join(bad)}")
             return 1

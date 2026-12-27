@@ -2,8 +2,14 @@ name: Update class availability
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # every 6 hours (UTC)
+    - cron: '0 14 * * *'    # daily at 9:00 AM EST (14:00 UTC)
   workflow_dispatch:        # "Run workflow" button in the Actions tab
+    inputs:
+      force:
+        description: Force a fresh check of every class, including started, Full, and Waitlist classes
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +34,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Scrape availability
-        run: python scrape_availability.py
+        run: python scrape_availability.py ${{ inputs.force && '--force' || '' }}
 
       - name: Commit docs/availability.json if availability changed
         run: |
