@@ -26,6 +26,14 @@ For each town class the scraper opens the class's listing page (to read the
 Availability text and the item id), then the "Enrollment Count Details" page
 (Overall Max Count / Total Enrolled / On Waitlist).
 
+Scheduled runs skip a class when its start date has already passed, or when
+`docs/availability.json` already marks it `Full` or `Waitlist`. The previous
+status and seat counts for that class are kept. If every class for a town is
+skipped, the scraper makes no request to that town portal. Toddler classes use
+the first date in `dates` when `start` is missing. Use **Run workflow** with
+**Force a fresh check** enabled, or `python scrape_availability.py --force`, to
+ignore both skip rules.
+
 ## Output format
 
 ```json
@@ -54,6 +62,7 @@ If a town page fails to load, that class keeps its value from the previous run
    `https://<your-github-username>.github.io/<repo-name>/availability.json`
    (GitHub Pages sends `Access-Control-Allow-Origin: *`, so the Class Finder on Lovable can read it.)
 4. Optional: **Actions → Update class availability → Run workflow** to refresh immediately.
+   Leave **Force a fresh check** off for the normal skip rules, or turn it on to re-check every class.
    If the workflow cannot push, check **Settings → Actions → General → Workflow permissions → Read and write permissions**.
 
 ## NetSports
@@ -79,4 +88,5 @@ one exposes its section's capacity and enrollment count.)
 ```bash
 pip install -r requirements.txt
 python scrape_availability.py
+python scrape_availability.py --force   # re-check started, Full, and Waitlist classes
 ```

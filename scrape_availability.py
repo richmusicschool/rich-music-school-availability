@@ -14,8 +14,14 @@ Sources
 The WebTrac sites sit behind Cloudflare and return 403 to plain HTTP clients, so
 requests are made with curl_cffi impersonating Chrome. No browser is needed.
 
-Usage:  python scrape_availability.py [--out docs/availability.json]
-Exit code 0 normally; 2 if every town source failed (previous file is left untouched).
+Scheduled runs skip a class when its start date has already passed, or when
+docs/availability.json already marks it Full or Waitlist. Those existing entries
+are preserved. If every class for a town is skipped, that town portal is not
+requested. Use --force to check every class again.
+
+Usage:  python scrape_availability.py [--out docs/availability.json] [--force]
+Exit code 0 normally; 2 if every town source that still needed a live check failed
+(previous file is left untouched).
 """
 import argparse
 import html
@@ -27,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from curl_cffi import requests
 
@@ -93,6 +100,45 @@ def label_for(status, spots):
 
 
 UNKNOWN = {"status": "unknown", "spotsLeft": None, "label": None}
+SKIP_STATUSES = {"full", "waitlist"}
+
+
+def today_et(override=None):
+    if override:
+        return override
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def class_start_date(cls):
+    """Return YYYY-MM-DD start date from start, or the first toddler dates entry."""
+    start = (cls.get("start") or "").strip()
+    if start:
+        return start[:10]
+    dates = (cls.get("dates") or "").strip()
+    if dates:
+        first = dates.split(",")[0].strip()
+        return first[:10] if first else None
+    return None
+
+
+def skip_reason(cls, previous_entry, today_iso, force=False):
+    """Why a scheduled run should skip this class, or None if it should be scraped."""
+    if force:
+        return None
+    start = class_start_date(cls)
+    if start and start < today_iso:
+        return "started"
+    status = (previous_entry or {}).get("status")
+    if status in SKIP_STATUSES:
+        return status
+    return None
+
+
+def preserved_entry(previous_entry, reason):
+    """Keep the previous availability record for a skipped class."""
+    if previous_entry:
+        return dict(previous_entry)
+    return dict(UNKNOWN, note=f"skipped ({reason}); no previous availability entry")
 
 
 # ---------------------------------------------------------------- WebTrac
@@ -262,6 +308,8 @@ def scrape_netsports(ns_classes, cfg):
     """
     mode = (cfg or {}).get("mode", "unknown")
     results = {}
+    if not ns_classes:
+        return results, {"ok": True, "mode": mode, "skippedAll": True}
     if mode == "unknown":
         for c in ns_classes:
             results[c["url"]] = dict(UNKNOWN, note="NetSports availability not scraped (no main Noto group form configured)")
@@ -295,6 +343,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--manifest", default=MANIFEST)
+    ap.add_argument("--force", action="store_true",
+                    help="Scrape every class, including started, Full, and Waitlist classes")
+    ap.add_argument("--today", default=None, help="Override today's date (YYYY-MM-DD, ET)")
     args = ap.parse_args()
 
     manifest_doc = json.load(open(args.manifest, encoding="utf-8"))
@@ -306,47 +357,85 @@ def main():
         except Exception:
             previous = {}
     prev_by_url = previous.get("byUrl", {})
+    today_iso = today_et(args.today)
 
     t0 = time.time()
     results = {}
     sources = {}
 
     town = [c for c in manifest if c["source"] in WEBTRAC_BASE]
-    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-        futures = {c["url"]: ex.submit(scrape_webtrac, c) for c in town}
-        for c in town:
-            src = c["source"]
-            st = sources.setdefault(src, {"ok": True, "checked": 0, "failed": 0})
-            try:
-                res = futures[c["url"]].result()
-                st["checked"] += 1
-            except Exception as e:
-                st["failed"] += 1
-                st["ok"] = False
-                prev = prev_by_url.get(c["url"])
-                if prev and prev.get("status") != "unknown":
-                    res = dict(prev)
-                    res["stale"] = True  # kept from the previous successful run
-                else:
-                    res = dict(UNKNOWN)
-                log(f"[{src}] {c.get('code')}: {e}")
-            results[c["url"]] = res
+    to_scrape = []
+    skipped_by_source = {src: 0 for src in WEBTRAC_BASE}
+    for c in town:
+        src = c["source"]
+        sources.setdefault(src, {"ok": True, "checked": 0, "failed": 0, "skipped": 0})
+        reason = skip_reason(c, prev_by_url.get(c["url"]), today_iso, force=args.force)
+        if reason:
+            results[c["url"]] = preserved_entry(prev_by_url.get(c["url"]), reason)
+            sources[src]["skipped"] += 1
+            skipped_by_source[src] += 1
+            log(f"[{src}] skip {c.get('code')}: {reason}")
+        else:
+            to_scrape.append(c)
+
+    towns_needed = sorted({c["source"] for c in to_scrape})
+    for src in WEBTRAC_BASE:
+        if skipped_by_source[src] and src not in towns_needed:
+            log(f"[{src}] all classes skipped; no portal requests")
+
+    if to_scrape:
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            futures = {c["url"]: ex.submit(scrape_webtrac, c) for c in to_scrape}
+            for c in to_scrape:
+                src = c["source"]
+                st = sources.setdefault(src, {"ok": True, "checked": 0, "failed": 0, "skipped": 0})
+                try:
+                    res = futures[c["url"]].result()
+                    st["checked"] += 1
+                except Exception as e:
+                    st["failed"] += 1
+                    st["ok"] = False
+                    prev = prev_by_url.get(c["url"])
+                    if prev and prev.get("status") != "unknown":
+                        res = dict(prev)
+                        res["stale"] = True  # kept from the previous successful run
+                    else:
+                        res = dict(UNKNOWN)
+                    log(f"[{src}] {c.get('code')}: {e}")
+                results[c["url"]] = res
 
     ns_classes = [c for c in manifest if c["source"] == "netsports"]
+    ns_to_scrape = []
+    ns_skipped = 0
+    for c in ns_classes:
+        reason = skip_reason(c, prev_by_url.get(c["url"]), today_iso, force=args.force)
+        if reason:
+            results[c["url"]] = preserved_entry(prev_by_url.get(c["url"]), reason)
+            ns_skipped += 1
+            log(f"[netsports] skip {c.get('name')}: {reason}")
+        else:
+            ns_to_scrape.append(c)
     if ns_classes:
-        try:
-            ns_res, ns_meta = scrape_netsports(ns_classes, manifest_doc.get("netsports"))
-        except Exception as e:
-            log(f"[netsports] {e}")
-            ns_res, ns_meta = ({c["url"]: dict(UNKNOWN) for c in ns_classes}, {"ok": False})
-        known = sum(1 for r in ns_res.values() if r["status"] != "unknown")
-        sources["netsports"] = {"ok": ns_meta.get("ok", False), "checked": len(ns_classes),
-                                "withCounts": known, "mode": ns_meta.get("mode", "unknown")}
-        results.update(ns_res)
+        if not ns_to_scrape:
+            log("[netsports] all classes skipped; no portal requests")
+            sources["netsports"] = {"ok": True, "checked": 0, "skipped": ns_skipped,
+                                    "withCounts": 0, "mode": (manifest_doc.get("netsports") or {}).get("mode", "unknown")}
+        else:
+            try:
+                ns_res, ns_meta = scrape_netsports(ns_to_scrape, manifest_doc.get("netsports"))
+            except Exception as e:
+                log(f"[netsports] {e}")
+                ns_res, ns_meta = ({c["url"]: dict(UNKNOWN) for c in ns_to_scrape}, {"ok": False})
+            known = sum(1 for r in ns_res.values() if r["status"] != "unknown")
+            sources["netsports"] = {"ok": ns_meta.get("ok", False), "checked": len(ns_to_scrape),
+                                    "skipped": ns_skipped, "withCounts": known,
+                                    "mode": ns_meta.get("mode", "unknown")}
+            results.update(ns_res)
 
     town_sources = [v for k, v in sources.items() if k in WEBTRAC_BASE]
-    if town_sources and all(s["checked"] == 0 for s in town_sources):
-        log("All town sources failed; leaving existing availability.json untouched.")
+    live_town_sources = [s for s in town_sources if (s.get("checked", 0) + s.get("failed", 0)) > 0]
+    if live_town_sources and all(s["checked"] == 0 for s in live_town_sources):
+        log("All town sources that needed a live check failed; leaving existing availability.json untouched.")
         return 2
 
     by_url = {c["url"]: results[c["url"]] for c in manifest}
