@@ -20,19 +20,22 @@ something changed. GitHub Pages serves that file, and the Class Finder reads it.
 - **Town of Cary** (WebTrac / RecTrac): 13 classes – live counts via HTTP
 - **Holly Springs** (WebTrac): 3 classes – live counts via HTTP
 - **Fuquay-Varina** (WebTrac): 11 Guitar/Piano + 8 Toddler & Me – live counts via HTTP
-- **NetSports (Noto)**: currently `unknown` (see below)
+- **NetSports (Noto)**: 23 rolling-enrollment classes – live counts from six public
+  Noto forms (one per class type)
 
 For each town class the scraper opens the class's listing page (to read the
 Availability text and the item id), then the "Enrollment Count Details" page
 (Overall Max Count / Total Enrolled / On Waitlist).
 
-Scheduled runs skip a class when its start date has already passed, or when
-`docs/availability.json` already marks it `Full` or `Waitlist`. The previous
-status and seat counts for that class are kept. If every class for a town is
-skipped, the scraper makes no request to that town portal. Toddler classes use
-the first date in `dates` when `start` is missing. Use **Run workflow** with
-**Force a fresh check** enabled, or `python scrape_availability.py --force`, to
-ignore both skip rules.
+Scheduled runs skip a town class when its start date has already passed, or when
+`docs/availability.json` already marks it `Full` or `Waitlist`. NetSports classes
+start the week of Jan 4, 2027 and use rolling enrollment, so they keep being
+checked after that date; a NetSports class that is already `Full` or `Waitlist`
+is still skipped. The previous status and seat counts for a skipped class are
+kept. If every class for a town is skipped, the scraper makes no request to that
+town portal. Toddler classes use the first date in `dates` when `start` is
+missing. Use **Run workflow** with **Force a fresh check** enabled, or
+`python scrape_availability.py --force`, to ignore both skip rules.
 
 ## Output format
 
@@ -67,21 +70,24 @@ If a town page fails to load, that class keeps its value from the previous run
 
 ## NetSports
 
-Brandon asked not to scrape the 23 individual NetSports Noto forms. The main Noto
+There is no single main Noto form covering all NetSports classes. The main Noto
 self-schedule page (`https://app.withnoto.com/rich-music-school/self-schedule/5ee2606d866b`)
-is the *Private In-Home Scheduling Link* and lists no NetSports group sections, so
-NetSports classes are written as `"unknown"` and the Class Finder keeps its plain
-"Enroll Now" buttons.
+is the *Private In-Home Scheduling Link* and lists no NetSports group sections.
 
-If a main NetSports group enrollment form/page exists, set in `classes.json`:
+On Dec 27, 2026, Brandon approved checking one public Noto enrollment form for
+each of the six NetSports class types. Each of those forms includes enrollment
+counts for every section of that same type, so six reads cover all 23 classes.
+`classes.json` uses `"mode": "sixForms"` and lists the six form URLs. The scraper
+matches sections by the `sectionId` stored for each NetSports class and uses the
+capacity and enrollment count published on Noto. Piano classes currently have
+capacity 4 and guitar classes capacity 5. If a form read fails or a section is
+missing, that class stays `unknown` (or keeps a previous successful count marked
+`"stale": true`) rather than inventing availability. Student names and other
+personal data are never written to `docs/availability.json`.
 
-```json
-"netsports": { "mode": "mainForm", "mainFormUrl": "https://app.withnoto.com/forms/<main-form-id>" }
-```
-
-The scraper then reads that one page and matches sections by the `sectionId` stored
-for each NetSports class. (`mode: "forms"` would read the 23 individual forms; each
-one exposes its section's capacity and enrollment count.)
+The Class Finder looks up each class by its register URL and applies its badge
+rules from `spotsLeft`: 1–3 spots left is highlighted as "Only N spots left",
+4–5 spots left is "Small group · N spots left", 6+ is "Open", and 0 is "Waitlist".
 
 ## Run locally
 
