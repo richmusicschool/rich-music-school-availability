@@ -9,15 +9,18 @@ Sources
   cary          Town of Cary WebTrac (Vermont Systems RecTrac)  nccaryweb.myvscloud.com
   hollySprings  Holly Springs WebTrac                           nchollyspringsweb.myvscloud.com
   fuquayVarina  Fuquay-Varina WebTrac (group + Toddler & Me)     ncfuquayvarinaweb.myvscloud.com
-  netsports     Noto (see "netsports" settings in classes.json; default mode "unknown")
+  netsports     Noto (see "netsports" settings in classes.json; mode "sixForms"
+                reads one public enrollment form per NetSports class type)
 
 The WebTrac sites sit behind Cloudflare and return 403 to plain HTTP clients, so
 requests are made with curl_cffi impersonating Chrome. No browser is needed.
 
-Scheduled runs skip a class when its start date has already passed, or when
-docs/availability.json already marks it Full or Waitlist. Those existing entries
-are preserved. If every class for a town is skipped, that town portal is not
-requested. Use --force to check every class again.
+Scheduled runs skip a town class when its start date has already passed, or when
+docs/availability.json already marks it Full or Waitlist. NetSports classes use
+rolling enrollment, so they keep being checked after they start; Full or Waitlist
+NetSports classes are still skipped. Those existing entries are preserved. If
+every class for a town is skipped, that town portal is not requested. Use --force
+to check every class again.
 
 Usage:  python scrape_availability.py [--out docs/availability.json] [--force]
 Exit code 0 normally; 2 if every town source that still needed a live check failed
@@ -125,8 +128,11 @@ def skip_reason(cls, previous_entry, today_iso, force=False):
     """Why a scheduled run should skip this class, or None if it should be scraped."""
     if force:
         return None
+    # Town sessions are fixed; once started they are no longer checked.
+    # NetSports uses rolling enrollment, so started classes stay in the daily check.
+    rolling = cls.get("source") == "netsports" or cls.get("rolling") is True
     start = class_start_date(cls)
-    if start and start < today_iso:
+    if not rolling and start and start < today_iso:
         return "started"
     status = (previous_entry or {}).get("status")
     if status in SKIP_STATUSES:
@@ -299,42 +305,111 @@ def noto_result(sec):
             "capacity": cap, "enrolled": enrolled, "section": sec.get("name")}
 
 
-def scrape_netsports(ns_classes, cfg):
+def stale_or_unknown(previous_entry, note):
+    """Keep a previous successful count after a failed read; otherwise stay unknown."""
+    if previous_entry and previous_entry.get("status") not in (None, "unknown"):
+        res = dict(previous_entry)
+        res["stale"] = True
+        return res
+    return dict(UNKNOWN, note=note)
+
+
+def scrape_netsports(ns_classes, cfg, prev_by_url=None):
     """Return {url: result} for NetSports classes according to classes.json 'netsports' settings.
 
     mode "unknown" (default): no Noto requests; every class is 'unknown'.
     mode "mainForm": read ONE main Noto group form/page (cfg['mainFormUrl']) that lists the sections.
+    mode "sixForms": read one public Noto form per class type; each form lists every
+                     section of that same type, covering all 23 classes in six reads.
     mode "forms": read each class's own Noto form (not used unless Brandon approves).
     """
     mode = (cfg or {}).get("mode", "unknown")
+    prev_by_url = prev_by_url or {}
     results = {}
+    requests_made = 0
     if not ns_classes:
-        return results, {"ok": True, "mode": mode, "skippedAll": True}
+        return results, {"ok": True, "mode": mode, "skippedAll": True, "requests": 0}
     if mode == "unknown":
         for c in ns_classes:
             results[c["url"]] = dict(UNKNOWN, note="NetSports availability not scraped (no main Noto group form configured)")
-        return results, {"ok": True, "mode": mode}
-    pages = {}
+        return results, {"ok": True, "mode": mode, "requests": 0}
     if mode == "mainForm":
         url = cfg.get("mainFormUrl")
         if not url:
             raise RuntimeError("netsports.mode is mainForm but mainFormUrl is empty")
+        requests_made += 1
         secs = noto_sections(get(url))
         for c in ns_classes:
             s = secs.get(c.get("sectionId"))
             results[c["url"]] = noto_result(s) if s else dict(UNKNOWN, note="section not listed on main Noto form")
         return results, {"ok": any(r["status"] != "unknown" for r in results.values()), "mode": mode,
-                         "sectionsFound": len(secs)}
+                         "sectionsFound": len(secs), "requests": requests_made}
+    if mode == "sixForms":
+        forms = cfg.get("forms") or []
+        by_service = {}
+        for form in forms:
+            sid = form.get("serviceId")
+            url = form.get("url")
+            if sid is None or not url:
+                raise RuntimeError("each netsports.forms entry needs serviceId and url")
+            by_service[sid] = form
+        needed = []
+        for c in ns_classes:
+            sid = c.get("serviceId")
+            if sid not in needed:
+                needed.append(sid)
+        sections_by_service = {}
+        failed_services = set()
+        for sid in needed:
+            form = by_service.get(sid)
+            label = (form or {}).get("type") or sid
+            if not form:
+                log(f"[netsports] no sixForms URL configured for service {sid}")
+                failed_services.add(sid)
+                continue
+            try:
+                requests_made += 1
+                page = get(form["url"])
+                secs = noto_sections(page)
+                if not secs:
+                    raise RuntimeError("no self-enrollment sections found")
+                sections_by_service[sid] = secs
+                log(f"[netsports] read {label}: {len(secs)} sections")
+            except Exception as e:
+                log(f"[netsports] {label}: {e}")
+                failed_services.add(sid)
+        failed = 0
+        for c in ns_classes:
+            sid = c.get("serviceId")
+            prev = prev_by_url.get(c["url"])
+            if sid in failed_services or sid not in sections_by_service:
+                failed += 1
+                results[c["url"]] = stale_or_unknown(prev, "NetSports form read failed or missing")
+                continue
+            s = sections_by_service[sid].get(c.get("sectionId"))
+            if not s:
+                failed += 1
+                results[c["url"]] = dict(UNKNOWN, note="section not listed on Noto form")
+                continue
+            results[c["url"]] = noto_result(s)
+            if results[c["url"]].get("status") == "unknown":
+                failed += 1
+        known = sum(1 for r in results.values() if r["status"] != "unknown")
+        return results, {"ok": failed == 0 and known == len(ns_classes), "mode": mode,
+                         "requests": requests_made, "formsRead": requests_made,
+                         "failed": failed, "sectionsFound": sum(len(v) for v in sections_by_service.values())}
     if mode == "forms":
         for c in ns_classes:
             try:
+                requests_made += 1
                 secs = noto_sections(get(c["url"]))
                 s = secs.get(c.get("sectionId"))
                 results[c["url"]] = noto_result(s) if s else dict(UNKNOWN)
             except Exception as e:
                 log(f"[netsports] {c['url']}: {e}")
-                results[c["url"]] = dict(UNKNOWN)
-        return results, {"ok": any(r["status"] != "unknown" for r in results.values()), "mode": mode}
+                results[c["url"]] = stale_or_unknown(prev_by_url.get(c["url"]), "NetSports form read failed")
+        return results, {"ok": any(r["status"] != "unknown" for r in results.values()), "mode": mode,
+                         "requests": requests_made}
     raise RuntimeError(f"unknown netsports mode {mode!r}")
 
 
@@ -419,17 +494,22 @@ def main():
         if not ns_to_scrape:
             log("[netsports] all classes skipped; no portal requests")
             sources["netsports"] = {"ok": True, "checked": 0, "skipped": ns_skipped,
-                                    "withCounts": 0, "mode": (manifest_doc.get("netsports") or {}).get("mode", "unknown")}
+                                    "withCounts": 0, "requests": 0,
+                                    "mode": (manifest_doc.get("netsports") or {}).get("mode", "unknown")}
         else:
             try:
-                ns_res, ns_meta = scrape_netsports(ns_to_scrape, manifest_doc.get("netsports"))
+                ns_res, ns_meta = scrape_netsports(ns_to_scrape, manifest_doc.get("netsports"), prev_by_url)
             except Exception as e:
                 log(f"[netsports] {e}")
-                ns_res, ns_meta = ({c["url"]: dict(UNKNOWN) for c in ns_to_scrape}, {"ok": False})
+                ns_res = {c["url"]: stale_or_unknown(prev_by_url.get(c["url"]),
+                                                     "NetSports availability check failed")
+                          for c in ns_to_scrape}
+                ns_meta = {"ok": False, "requests": 0}
             known = sum(1 for r in ns_res.values() if r["status"] != "unknown")
             sources["netsports"] = {"ok": ns_meta.get("ok", False), "checked": len(ns_to_scrape),
                                     "skipped": ns_skipped, "withCounts": known,
-                                    "mode": ns_meta.get("mode", "unknown")}
+                                    "mode": ns_meta.get("mode", "unknown"),
+                                    "requests": ns_meta.get("requests", 0)}
             results.update(ns_res)
 
     town_sources = [v for k, v in sources.items() if k in WEBTRAC_BASE]

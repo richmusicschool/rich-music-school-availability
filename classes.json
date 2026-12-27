@@ -460,7 +460,9 @@
       "sectionId": 9473,
       "section": "Mon 4:15 PM",
       "serviceId": 22235,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -474,7 +476,9 @@
       "sectionId": 9470,
       "section": "Mon 5:00 PM",
       "serviceId": 21948,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -488,7 +492,9 @@
       "sectionId": 9463,
       "section": "Mon 5:45 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -502,7 +508,9 @@
       "sectionId": 9464,
       "section": "Mon 6:30 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -516,7 +524,9 @@
       "sectionId": 9474,
       "section": "Mon 7:15 PM",
       "serviceId": 22236,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -530,7 +540,9 @@
       "sectionId": 9477,
       "section": "Mon 8:00 PM",
       "serviceId": 22237,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-04",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -544,7 +556,9 @@
       "sectionId": 9471,
       "section": "Tue 4:15 PM",
       "serviceId": 22234,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-05",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -558,7 +572,9 @@
       "sectionId": 9465,
       "section": "Tue 5:00 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-05",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -572,7 +588,9 @@
       "sectionId": 9466,
       "section": "Tue 5:45 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-05",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -586,7 +604,9 @@
       "sectionId": 9467,
       "section": "Tue 6:30 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-05",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -600,7 +620,9 @@
       "sectionId": 9472,
       "section": "Tue 7:15 PM",
       "serviceId": 22234,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-05",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -614,7 +636,9 @@
       "sectionId": 9476,
       "section": "Wed 3:30 PM",
       "serviceId": 22236,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -628,7 +652,9 @@
       "sectionId": 9468,
       "section": "Wed 4:15 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -642,7 +668,9 @@
       "sectionId": 9469,
       "section": "Wed 5:00 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -656,7 +684,9 @@
       "sectionId": 9478,
       "section": "Wed 5:45 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -670,7 +700,9 @@
       "sectionId": 9479,
       "section": "Wed 6:30 PM",
       "serviceId": 22234,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -684,7 +716,9 @@
       "sectionId": 9480,
       "section": "Wed 7:15 PM",
       "serviceId": 22236,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-06",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -698,7 +732,9 @@
       "sectionId": 9481,
       "section": "Thu 4:15 PM",
       "serviceId": 21947,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-07",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -712,7 +748,9 @@
       "sectionId": 9482,
       "section": "Thu 5:00 PM",
       "serviceId": 21948,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-07",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -726,7 +764,9 @@
       "sectionId": 9483,
       "section": "Thu 5:45 PM",
       "serviceId": 21948,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-07",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -740,7 +780,9 @@
       "sectionId": 9484,
       "section": "Thu 6:30 PM",
       "serviceId": 22235,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-07",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -754,7 +796,9 @@
       "sectionId": 9485,
       "section": "Thu 7:15 PM",
       "serviceId": 22237,
-      "serviceCapacity": 5
+      "serviceCapacity": 5,
+      "start": "2027-01-07",
+      "rolling": true
     },
     {
       "source": "netsports",
@@ -768,12 +812,46 @@
       "sectionId": 9486,
       "section": "Thu 8:00 PM",
       "serviceId": 22236,
-      "serviceCapacity": 4
+      "serviceCapacity": 4,
+      "start": "2027-01-07",
+      "rolling": true
     }
   ],
   "netsports": {
-    "mode": "unknown",
+    "mode": "sixForms",
     "mainFormUrl": null,
-    "note": "Brandon asked not to scrape the 23 individual NetSports Noto forms. The main Noto self-schedule page (https://app.withnoto.com/rich-music-school/self-schedule/5ee2606d866b) is the Private In-Home Scheduling Link and has no NetSports group sections. Until a main NetSports group form URL is provided, NetSports classes are written as status 'unknown' (Class Finder keeps plain 'Enroll Now'). mode 'forms' would read the 23 individual forms instead (each embeds its sibling sections' counts)."
+    "forms": [
+      {
+        "type": "Youth Piano",
+        "serviceId": 21947,
+        "url": "https://app.withnoto.com/forms/c5917f21-94f6-4d62-a6f0-33b88b211816"
+      },
+      {
+        "type": "Youth Guitar",
+        "serviceId": 21948,
+        "url": "https://app.withnoto.com/forms/60116ddd-e55f-45e6-bec3-ad9261fb2658"
+      },
+      {
+        "type": "Teen Piano",
+        "serviceId": 22234,
+        "url": "https://app.withnoto.com/forms/1ed929f5-23f9-4542-8770-1be2c89e6e11"
+      },
+      {
+        "type": "Teen Guitar",
+        "serviceId": 22235,
+        "url": "https://app.withnoto.com/forms/64669bdd-b382-411f-a1eb-0b4a9e20606a"
+      },
+      {
+        "type": "Adult Piano",
+        "serviceId": 22236,
+        "url": "https://app.withnoto.com/forms/859d43b6-3a49-4d68-bc5a-60aac5bb9647"
+      },
+      {
+        "type": "Adult Guitar",
+        "serviceId": 22237,
+        "url": "https://app.withnoto.com/forms/06e1423c-b38b-484d-971d-69e6367bf5ee"
+      }
+    ],
+    "note": "There is no single main Noto form covering all NetSports classes. On Dec 27, 2026 Brandon approved checking one public Noto enrollment form for each of the six class types. Each form includes enrollment counts for every section of that same type, so six reads cover all 23 classes. URLs must stay the Class Finder register links."
   }
 }
