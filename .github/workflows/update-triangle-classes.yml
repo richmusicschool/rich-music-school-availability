@@ -25,22 +25,34 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements-triangle.txt
-          playwright install chromium --with-deps
+        run: pip install -r requirements-triangle.txt
 
-      - name: Scrape 5-town classes (youth + adult) with strict self-check
-        run: python scrape_triangle.py --out docs/triangle-classes.json --venue-cache triangle_venue_coords.json --strict --webtrac-playwright
+      - name: Scrape 5-town classes with honest HTTP and strict self-check
+        run: python scrape_triangle.py --out docs/triangle-classes.json --venue-cache triangle_venue_coords.json --strict
 
       - name: Verify docs/triangle-classes.json
         run: |
           python - <<'PY'
           import json, sys
           d = json.load(open("docs/triangle-classes.json", encoding="utf-8"))
-          bad = [t for t in ["cary", "holly-springs", "fuquay-varina", "morrisville", "apex"]
-                 if not d.get("sources", {}).get(t, {}).get("ok") or d["sources"][t].get("count", 0) <= 0]
-          if bad or not d.get("classes"):
-              print("SELF-CHECK FAILED:", bad, file=sys.stderr)
+          towns = ["cary", "holly-springs", "fuquay-varina", "morrisville", "apex"]
+          webtrac = {"cary", "holly-springs", "fuquay-varina"}
+          bad = []
+          for t in towns:
+              src = d.get("sources", {}).get(t, {})
+              if src.get("count", 0) <= 0:
+                  bad.append(t)
+              elif t not in webtrac and not src.get("ok"):
+                  bad.append(t)
+              elif t in webtrac and not src.get("ok") and not src.get("preserved"):
+                  bad.append(t)
+          stale_spots = [
+              c.get("activityCode")
+              for c in d.get("classes") or []
+              if c.get("town") in webtrac and c.get("spotsLeft") is not None
+          ]
+          if bad or not d.get("classes") or stale_spots:
+              print("SELF-CHECK FAILED:", {"towns": bad, "staleWebTracSpots": stale_spots[:10]}, file=sys.stderr)
               sys.exit(1)
           print(f"SELF-CHECK PASSED: {d['totalClasses']} classes; audiences {d.get('audienceCounts')}")
           PY
