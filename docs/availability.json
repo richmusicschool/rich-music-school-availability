@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-27T15:28:56Z",
+  "updatedAt": "2026-12-28T14:45:55Z",
   "sources": {
     "cary": {
       "ok": false,
-      "checked": 7,
-      "failed": 1,
+      "checked": 3,
+      "failed": 5,
       "skipped": 5
     },
     "fuquayVarina": {
       "ok": false,
-      "checked": 18,
-      "failed": 1,
+      "checked": 4,
+      "failed": 15,
       "skipped": 0
     },
     "hollySprings": {
       "ok": false,
-      "checked": 1,
-      "failed": 1,
+      "checked": 0,
+      "failed": 2,
       "skipped": 1
     },
     "netsports": {
@@ -75,7 +75,8 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0020-059&display=listing": {
       "status": "open",
@@ -84,7 +85,8 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-059&display=listing": {
       "status": "waitlist",
@@ -102,7 +104,8 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0057-024&display=listing": {
       "status": "open",
@@ -111,7 +114,8 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://nccaryweb.myvscloud.com/webtrac/web/search.html?Action=Start&keyword=PERF0019-060&display=listing": {
       "status": "waitlist",
@@ -164,7 +168,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-001&display=listing": {
       "status": "open",
@@ -172,7 +177,8 @@
       "label": "1 spot left",
       "capacity": 5,
       "enrolled": 4,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC002-004&display=listing": {
       "status": "open",
@@ -180,7 +186,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC001-004&display=listing": {
       "status": "open",
@@ -188,7 +195,8 @@
       "label": "5 spots left",
       "capacity": 5,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC003-004&display=listing": {
       "status": "open",
@@ -196,7 +204,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-001&display=listing": {
       "status": "open",
@@ -204,7 +213,8 @@
       "label": "2 spots left",
       "capacity": 3,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-004&display=listing": {
       "status": "open",
@@ -212,7 +222,8 @@
       "label": "3 spots left",
       "capacity": 4,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-001&display=listing": {
       "status": "open",
@@ -220,7 +231,8 @@
       "label": "4 spots left",
       "capacity": 4,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC005-004&display=listing": {
       "status": "open",
@@ -228,7 +240,8 @@
       "label": "4 spots left",
       "capacity": 4,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC004-007&display=listing": {
       "status": "open",
@@ -262,7 +275,8 @@
       "label": "3 spots left",
       "capacity": 7,
       "enrolled": 4,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-001&display=listing": {
       "status": "open",
@@ -270,7 +284,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-006&display=listing": {
       "status": "open",
@@ -278,7 +293,8 @@
       "label": "11 spots left",
       "capacity": 12,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-002&display=listing": {
       "status": "open",
@@ -294,7 +310,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-007&display=listing": {
       "status": "open",
@@ -310,7 +327,8 @@
       "label": "11 spots left",
       "capacity": 12,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://ncfuquayvarinaweb.myvscloud.com/webtrac/web/search.html?Action=Start&module=AR&keyword=MUSIC007-008&display=listing": {
       "status": "open",
@@ -326,7 +344,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     "https://app.withnoto.com/forms/64669bdd-b382-411f-a1eb-0b4a9e20606a": {
       "status": "open",
@@ -442,10 +461,10 @@
     },
     "https://app.withnoto.com/forms/c5917f21-94f6-4d62-a6f0-33b88b211816": {
       "status": "open",
-      "spotsLeft": 3,
-      "label": "3 spots left",
+      "spotsLeft": 2,
+      "label": "2 spots left",
       "capacity": 4,
-      "enrolled": 1,
+      "enrolled": 2,
       "section": "Wed 5:45 PM"
     },
     "https://app.withnoto.com/forms/ac63efc4-380a-4a62-b134-3073fd347201": {
@@ -585,7 +604,8 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "cary",
@@ -599,7 +619,8 @@
       "capacity": 6,
       "enrolled": 3,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "cary",
@@ -627,7 +648,8 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "cary",
@@ -641,7 +663,8 @@
       "capacity": 6,
       "enrolled": 2,
       "onWaitlist": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "cary",
@@ -724,7 +747,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -737,7 +761,8 @@
       "label": "1 spot left",
       "capacity": 5,
       "enrolled": 4,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -750,7 +775,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -763,7 +789,8 @@
       "label": "5 spots left",
       "capacity": 5,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -776,7 +803,8 @@
       "label": "4 spots left",
       "capacity": 5,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -789,7 +817,8 @@
       "label": "2 spots left",
       "capacity": 3,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -802,7 +831,8 @@
       "label": "3 spots left",
       "capacity": 4,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -815,7 +845,8 @@
       "label": "4 spots left",
       "capacity": 4,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -828,7 +859,8 @@
       "label": "4 spots left",
       "capacity": 4,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -882,7 +914,8 @@
       "label": "3 spots left",
       "capacity": 7,
       "enrolled": 4,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -895,7 +928,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -908,7 +942,8 @@
       "label": "11 spots left",
       "capacity": 12,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -934,7 +969,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -960,7 +996,8 @@
       "label": "11 spots left",
       "capacity": 12,
       "enrolled": 1,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "fuquayVarina",
@@ -986,7 +1023,8 @@
       "label": "12 spots left",
       "capacity": 12,
       "enrolled": 0,
-      "portalAvailability": "Available"
+      "portalAvailability": "Available",
+      "stale": true
     },
     {
       "source": "netsports",
@@ -1177,10 +1215,10 @@
       "venue": "NetSports · Morrisville",
       "url": "https://app.withnoto.com/forms/c5917f21-94f6-4d62-a6f0-33b88b211816",
       "status": "open",
-      "spotsLeft": 3,
-      "label": "3 spots left",
+      "spotsLeft": 2,
+      "label": "2 spots left",
       "capacity": 4,
-      "enrolled": 1,
+      "enrolled": 2,
       "section": "Wed 5:45 PM"
     },
     {
