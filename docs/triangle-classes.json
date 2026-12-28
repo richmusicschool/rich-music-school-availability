@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T04:32:25Z",
+  "generatedAt": "2026-12-28T11:46:42Z",
   "totalClasses": 2056,
   "geocodedClasses": 1845,
   "audienceCounts": {
@@ -61,10 +61,10 @@
     "apex": {
       "ok": true,
       "count": 622,
-      "rawTotal": 725,
+      "rawTotal": 723,
       "adultIncluded": 376,
       "ambiguousIncluded": 0,
-      "pastExcluded": 103,
+      "pastExcluded": 101,
       "startedClosedHidden": 0,
       "error": null,
       "carePrograms": 0
