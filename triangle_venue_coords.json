@@ -975,5 +975,33 @@
     "address": "Jordan Lake State Recreation Area, 280, Apex, Chatham County, North Carolina, 27523, United States",
     "lat": 35.676083,
     "lng": -79.053608
+  },
+  "apex::apex community park field 3": {
+    "venueName": "Apex Community Park Field 3",
+    "town": "apex",
+    "address": "2200 Laura Duncan Rd, Apex, NC 27502",
+    "lat": 35.737028,
+    "lng": -78.842534
+  },
+  "apex::a.v. baucom elementary school": {
+    "venueName": "A.V. Baucom Elementary School",
+    "town": "apex",
+    "address": "",
+    "lat": null,
+    "lng": null
+  },
+  "apex::hunter street park": {
+    "venueName": "Hunter Street Park",
+    "town": "apex",
+    "address": "53 Hunter St, Apex, NC 27502",
+    "lat": 35.733658,
+    "lng": -78.846477
+  },
+  "apex::salem pond park": {
+    "venueName": "Salem Pond Park",
+    "town": "apex",
+    "address": "63 Hunter St, Apex, NC 27502",
+    "lat": 35.734076,
+    "lng": -78.847206
   }
 }
