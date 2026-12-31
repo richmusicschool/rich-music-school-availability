@@ -221,9 +221,10 @@
   "morrisville::cedar fork community center": {
     "venueName": "Cedar Fork Community Center",
     "town": "morrisville",
-    "address": "1050 B, 1050 Town Hall Dr, Morrisville, NC 27560, Morrisville, NC",
-    "lat": null,
-    "lng": null
+    "address": "1050 B Town Hall Drive Morrisville, NC 27560, Morrisville, NC",
+    "lat": 35.837392,
+    "lng": -78.841918,
+    "knownAddress": "1050 B Town Hall Dr, Morrisville, NC 27560"
   },
   "morrisville::cedar fork community center; 1050 town hall dr, morrisville, nc 27560": {
     "venueName": "Cedar Fork Community Center; 1050 Town Hall Dr, Morrisville, NC 27560",
